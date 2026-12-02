@@ -119,6 +119,9 @@ func TestMediaOf(t *testing.T) {
 		if got := mediaOf(in); got != want {
 			t.Errorf("mediaOf(%q) = %q, want %q", in, got, want)
 		}
+		if IsLive(in) != (want == MediaLive) {
+			t.Errorf("IsLive(%q) = %v", in, IsLive(in))
+		}
 	}
 	got, _ := ParseM3U(strings.NewReader("#EXTM3U\n#EXTINF:-1,Film\nhttp://p/movie/u/p/5.mkv\n#EXTINF:-1,TV\nhttp://p/live/1.ts\n"))
 	if got[0].Media != MediaMovie || got[1].Media != MediaLive {
