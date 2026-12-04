@@ -93,6 +93,15 @@ var known = []struct {
 		if o.Volume > 0 {
 			args = append(args, "--volume="+strconv.Itoa(o.Volume))
 		}
+		if l.live {
+			// Providers close live connections every few minutes. mpv takes
+			// that as the end of the file and quits with 0 and no error, so
+			// the window just vanished. Looping the one-entry playlist
+			// reopens the channel. It works with both HTTP backends (libcurl
+			// in mpv 0.42+, FFmpeg before), and an entry that fails to open
+			// still ends mpv with an error, so a dead channel is reported.
+			args = append(args, "--loop-playlist=inf")
+		}
 		if l.unsafeScheme {
 			// mpv refuses udp:// read from a playlist. The flag is scoped to
 			// our own one-entry file, whose URL already passed IsStreamURL.
@@ -143,6 +152,12 @@ type launch struct {
 	list string
 	// The URL uses a scheme mpv only opens from a playlist when told to.
 	unsafeScheme bool
+	// The stream is a live channel, not a movie or episode with an end.
+	live bool
+}
+
+func launchFor(title, list, streamURL string) launch {
+	return launch{title: title, list: list, unsafeScheme: needsUnsafePlaylist(streamURL), live: playlist.IsLive(streamURL)}
 }
 
 // Info describes a supported player for the settings screen.
@@ -244,7 +259,7 @@ func (m *Player) Play(playerID, title, streamURL string, o Options) error {
 	if err != nil {
 		return fmt.Errorf("player_launch_failed: %w", err)
 	}
-	l := launch{title: title, list: list, unsafeScheme: needsUnsafePlaylist(streamURL)}
+	l := launchFor(title, list, streamURL)
 
 	m.mu.Lock()
 	defer m.mu.Unlock()

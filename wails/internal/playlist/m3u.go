@@ -84,6 +84,10 @@ func mediaOf(rawURL string) string {
 	return MediaLive
 }
 
+// IsLive reports whether a stream URL is a live channel rather than a movie
+// or an episode, by the same rule the parser uses to sort entries.
+func IsLive(rawURL string) bool { return mediaOf(rawURL) == MediaLive }
+
 // List is a parsed playlist plus the guide URL its header names, if any.
 type List struct {
 	Entries []Entry

@@ -267,3 +267,31 @@ func TestLookPathOr(t *testing.T) {
 		t.Fatal("a directory is not a player")
 	}
 }
+
+// A live channel loops its one-entry playlist so a provider closing the
+// connection reopens it; a movie or episode must end normally.
+func TestLiveLoopsPlaylist(t *testing.T) {
+	cases := []struct {
+		url  string
+		loop bool
+	}{
+		{secretURL, true},
+		{"http://host/u/p/1", true},
+		{"http://host/stream.m3u8", true},
+		{"udp://@239.0.0.1:1234", true},
+		{"http://host/movie/u/p/5.mkv", false},
+		{"http://host/series/u/p/101.mp4", false},
+		{"http://host/films/Film.mp4", false},
+	}
+	for _, c := range cases {
+		mpv := known[0].args(launchFor("Herakleo · x", "/l.m3u", c.url), Options{})
+		if got := slices.Contains(mpv, "--loop-playlist=inf"); got != c.loop {
+			t.Errorf("%s: loop-playlist %v, want %v (args %q)", c.url, got, c.loop, mpv)
+		}
+		for _, p := range known[1:] {
+			if a := p.args(launchFor("t", "/l.m3u", c.url), Options{}); slices.ContainsFunc(a, func(s string) bool { return strings.Contains(s, "loop") }) {
+				t.Errorf("%s got a loop flag: %q", p.id, a)
+			}
+		}
+	}
+}
