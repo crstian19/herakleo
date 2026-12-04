@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.6.0](https://github.com/crstian19/herakleo/releases/tag/v0.6.0)
+
+[Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.5.0...v0.6.0)
+
+### Features
+
+- **ui**: ask once for a GitHub star (#46) ([a5c179a](https://github.com/crstian19/herakleo/commit/a5c179aa424dc00975069e379bd9df59df2d79eb))
+
+### Bug Fixes
+
+- **player**: reopen live streams when the provider cuts the connection (#57) ([89b7296](https://github.com/crstian19/herakleo/commit/89b729657e78423786af505126466341a8b5f253))
+
 ## [v0.5.0](https://github.com/crstian19/herakleo/releases/tag/v0.5.0)
 
 [Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.4.4...v0.5.0)
