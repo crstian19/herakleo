@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.6.1](https://github.com/crstian19/herakleo/releases/tag/v0.6.1)
+
+[Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.6.0...v0.6.1)
+
+### Bug Fixes
+
+- **deps**: update dependency @fontsource-variable/geist to v5.3.1 (#64) ([3cf9061](https://github.com/crstian19/herakleo/commit/3cf9061ba4b0de016216a1a86f0e109de1323755))
+
 ## [v0.6.0](https://github.com/crstian19/herakleo/releases/tag/v0.6.0)
 
 [Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.5.0...v0.6.0)
