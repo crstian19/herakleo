@@ -43,7 +43,7 @@ jobs:
         env:
           CGO_CFLAGS: -Wno-deprecated-declarations
         with:
-          version: v2.15.0
+          version: v2.16.0
           working-directory: wails
           args: --timeout=5m
 
