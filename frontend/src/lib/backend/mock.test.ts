@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { Backend, ChannelQuery } from "../types";
 
 // The mock keeps its state at module level, so every test gets a fresh copy.
@@ -24,12 +24,38 @@ const query = (over: Partial<ChannelQuery> = {}): ChannelQuery => ({
 // Every method of the Backend interface (lib/types.ts). The compiler checks
 // the mock has them; this list keeps the runtime check in step when one is added.
 const methods: (keyof Backend)[] = [
-  "listSources", "addSource", "updateSource", "refreshSource", "setSourceEnabled", "removeSource",
-  "listGroups", "listChannels", "setFavorite", "setChannelHidden", "setGroupHidden", "listHiddenGroups",
-  "play", "clearHistory", "logoColors", "getSettings", "updateSettings", "exportFavorites",
-  "importFavorites", "pickPlaylistFile", "benchMode", "openLink", "diagnostics", "benchReport",
-  "refreshGuide", "setGuideUrl", "nowNext", "channelGuide", "setReminder", "listReminders",
-  "seriesEpisodes", "playEpisode",
+  "listSources",
+  "addSource",
+  "updateSource",
+  "refreshSource",
+  "setSourceEnabled",
+  "removeSource",
+  "listGroups",
+  "listChannels",
+  "setFavorite",
+  "setChannelHidden",
+  "setGroupHidden",
+  "listHiddenGroups",
+  "play",
+  "clearHistory",
+  "logoColors",
+  "getSettings",
+  "updateSettings",
+  "exportFavorites",
+  "importFavorites",
+  "pickPlaylistFile",
+  "benchMode",
+  "openLink",
+  "diagnostics",
+  "benchReport",
+  "refreshGuide",
+  "setGuideUrl",
+  "nowNext",
+  "channelGuide",
+  "setReminder",
+  "listReminders",
+  "seriesEpisodes",
+  "playEpisode",
 ];
 
 describe("mock backend", () => {
@@ -39,7 +65,9 @@ describe("mock backend", () => {
   });
 
   it("rejects with an error code when a source would be added or removed", async () => {
-    await expect(api.addSource({ kind: "m3u_url", name: "x", url: "http://x" })).rejects.toBe("demo_unavailable");
+    await expect(api.addSource({ kind: "m3u_url", name: "x", url: "http://x" })).rejects.toBe(
+      "demo_unavailable",
+    );
     await expect(api.removeSource("demo")).rejects.toBe("demo_unavailable");
   });
 
@@ -99,7 +127,9 @@ describe("listChannels", () => {
     const total = (await api.listChannels(query())).total;
     await api.setChannelHidden("demo-2", true);
     expect((await api.listChannels(query())).total).toBe(total - 1);
-    expect((await api.listChannels(query({ view: "hidden" }))).items.map((c) => c.id)).toEqual(["demo-2"]);
+    expect((await api.listChannels(query({ view: "hidden" }))).items.map((c) => c.id)).toEqual([
+      "demo-2",
+    ]);
   });
 
   it("hides whole groups, also from the group list", async () => {
@@ -115,7 +145,8 @@ describe("listChannels", () => {
     await api.play("demo-3");
     await api.play("demo-4");
     await api.play("demo-3");
-    const ids = async () => (await api.listChannels(query({ view: "history" }))).items.map((c) => c.id);
+    const ids = async () =>
+      (await api.listChannels(query({ view: "history" }))).items.map((c) => c.id);
     expect(await ids()).toEqual(["demo-3", "demo-4"]);
     await api.clearHistory();
     expect(await ids()).toEqual([]);
@@ -173,7 +204,9 @@ describe("films and series", () => {
     const all = await api.listChannels(query({ media: "" }));
     expect(movies.total).toBeGreaterThan(0);
     expect(movies.items.every((c) => c.media === "movie")).toBe(true);
-    expect(all.total).toBe(live.total + movies.total + (await api.listChannels(query({ media: "series" }))).total);
+    expect(all.total).toBe(
+      live.total + movies.total + (await api.listChannels(query({ media: "series" }))).total,
+    );
     const groups = await api.listGroups("", "movie");
     expect(groups.reduce((n, g) => n + g.count, 0)).toBe(movies.total);
   });

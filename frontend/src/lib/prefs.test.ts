@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { stubEnv, type FakeEnv } from "./test-env";
 
 const KEY = "herakleo:prefs";
@@ -33,7 +33,9 @@ describe("prefs defaults", () => {
   });
 
   it("merges saved values over the defaults", async () => {
-    const { prefs } = await load({ storage: { [KEY]: JSON.stringify({ sort: "az", accent: "nile" }) } });
+    const { prefs } = await load({
+      storage: { [KEY]: JSON.stringify({ sort: "az", accent: "nile" }) },
+    });
     expect(prefs.sort).toBe("az");
     expect(prefs.accent).toBe("nile");
     expect(prefs.browse).toBe("pages");
@@ -45,7 +47,9 @@ describe("prefs defaults", () => {
   });
 
   it("replaces invalid saved accent and browse values", async () => {
-    const { prefs } = await load({ storage: { [KEY]: JSON.stringify({ accent: "pink", browse: "wall" }) } });
+    const { prefs } = await load({
+      storage: { [KEY]: JSON.stringify({ accent: "pink", browse: "wall" }) },
+    });
     expect(prefs.accent).toBe("gold");
     expect(prefs.browse).toBe("pages");
   });

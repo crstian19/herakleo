@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import { stubEnv } from "./test-env";
 
 type Api = typeof import("./api");
@@ -65,7 +65,9 @@ describe("accentFor", () => {
   });
 
   it("gives different names different hues", () => {
-    const hues = new Set(["La 1", "La 2", "Antena 3", "Cuatro", "Telecinco", "laSexta"].map(api.accentFor));
+    const hues = new Set(
+      ["La 1", "La 2", "Antena 3", "Cuatro", "Telecinco", "laSexta"].map(api.accentFor),
+    );
     expect(hues.size).toBeGreaterThan(3);
   });
 });

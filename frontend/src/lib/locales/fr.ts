@@ -1,6 +1,6 @@
 import type { Messages } from "./es";
 
-// French typography:   is a no-break space (before : ? and inside « »).
+// French typography: U+00A0 is a no-break space (before : ? and inside « »).
 const fr: Messages = {
   "nav.all": "Tous",
   "nav.favorites": "★ Favoris",

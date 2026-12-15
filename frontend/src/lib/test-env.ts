@@ -1,4 +1,4 @@
-import { vi } from "vitest";
+import { vi } from "vite-plus/test";
 
 // Browser globals for modules that read them at import time (prefs, i18n).
 // Call before a dynamic import, after vi.resetModules().
@@ -9,7 +9,11 @@ export interface FakeEnv {
   reducedMotion?: boolean;
 }
 
-export function stubEnv({ languages = ["en-US"], storage = {}, reducedMotion = false }: FakeEnv = {}) {
+export function stubEnv({
+  languages = ["en-US"],
+  storage = {},
+  reducedMotion = false,
+}: FakeEnv = {}) {
   const html = { lang: "", dataset: {} as Record<string, string> };
   const store = new Map(Object.entries(storage ?? {}));
   const fail = () => {
@@ -22,7 +26,10 @@ export function stubEnv({ languages = ["en-US"], storage = {}, reducedMotion = f
     "localStorage",
     storage === null
       ? { getItem: fail, setItem: fail }
-      : { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) },
+      : {
+          getItem: (k: string) => store.get(k) ?? null,
+          setItem: (k: string, v: string) => void store.set(k, v),
+        },
   );
   return { html, store };
 }

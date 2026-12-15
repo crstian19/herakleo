@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite-plus";
 
 // Tests run in plain node (browser globals are stubbed per test) and never
 // touch the Wails runtime: $backend always points at the mock adapter. The
