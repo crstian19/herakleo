@@ -8,7 +8,7 @@
     "dev:wails": "vp dev --mode wails",
     "dev:mock": "vp dev --mode mock",
     "build:wails": "vp build --mode wails",
-    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check": "vp check && svelte-check --tsconfig ./tsconfig.json",
     "test": "vp test run"
   },
   "dependencies": {

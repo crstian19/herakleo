@@ -5,6 +5,11 @@
   ],
   "packageRules": [
     {
+      "description": "vite-plus and the vite alias have different version numbers but must move together: vp refuses to run when they do not match.",
+      "groupName": "Vite+",
+      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"]
+    },
+    {
       "description": "Hold TypeScript below 7: svelte-check only runs TS 7 with TS 6 installed alongside and the experimental --tsgo flag. Lift this once svelte-check supports TS 7 on its own.",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"

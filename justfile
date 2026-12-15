@@ -37,7 +37,7 @@ test:
     cd frontend && bun run build:wails
     cd wails && go test ./...
 
-# svelte-check, then wails/.golangci.yml (govet included) and its formatters
+# vp check (format, lint, types) and svelte-check, then wails/.golangci.yml (govet included) and its formatters
 lint:
     cd frontend && bun run check
     cd frontend && bun run build:wails

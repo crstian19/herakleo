@@ -12,8 +12,8 @@ pre-commit:
       root: "wails/"
       # go:embed needs frontend/dist to exist before Go compiles.
       run: (cd ../frontend && bun run build:wails >/dev/null) && CGO_CFLAGS=-Wno-deprecated-declarations golangci-lint run ./...
-    svelte-check:
-      glob: "frontend/src/**/*.{ts,svelte}"
+    frontend-check:
+      glob: "frontend/**/*.{ts,svelte,css,html,json}"
       root: "frontend/"
       run: bun run check
 
