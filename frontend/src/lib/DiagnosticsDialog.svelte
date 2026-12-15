@@ -23,7 +23,12 @@
 <svelte:window onkeydown={(e) => e.key === "Escape" && onclose()} />
 
 <div class="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/75 p-4 sm:p-6">
-  <div class="relative w-full max-w-3xl rounded-3xl border border-line bg-[#11111a] p-5 shadow-2xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+  <div
+    class="relative w-full max-w-3xl rounded-3xl border border-line bg-[#11111a] p-5 shadow-2xl sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="diag-title"
+  >
     <CloseButton {onclose} />
     <h2 id="diag-title" class="mb-1 pr-10 text-lg font-semibold">{t("diag.title")}</h2>
     <p class="mb-4 text-sm text-muted">{t("diag.hint")}</p>

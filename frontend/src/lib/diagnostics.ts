@@ -58,7 +58,9 @@ export async function buildReport(
     `channels:      ${channelsTotal} in view, ${scroll.cards} cards in the page`,
   ];
   const env = Object.entries(machine).filter(([k]) => k.startsWith("env."));
-  lines.push(env.length ? `env:           ${env.map(([k, v]) => `${k.slice(4)}=${v}`).join(" ")}` : "env:           (none set)");
+  lines.push(
+    env.length ? `env:           ${env.map(([k, v]) => `${k.slice(4)}=${v}`).join(" ")}` : "env:           (none set)",
+  );
   lines.push(`user agent:    ${navigator.userAgent}`);
   return lines.join("\n");
 }

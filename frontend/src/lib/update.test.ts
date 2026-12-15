@@ -15,19 +15,12 @@ describe("releaseNotes", () => {
       "**Full changes**: https://github.com/crstian19/herakleo/compare/v0.4.1...v0.4.2",
     ].join("\n");
     expect(releaseNotes(md)).toBe(
-      [
-        "Fixes",
-        "",
-        "• update module github.com/wailsapp/wails/v3 to v3.1.0 (#17)",
-        "• deps: bump Go",
-      ].join("\n"),
+      ["Fixes", "", "• update module github.com/wailsapp/wails/v3 to v3.1.0 (#17)", "• deps: bump Go"].join("\n"),
     );
   });
 
   it("keeps link text and never leaves markup", () => {
-    expect(releaseNotes("See [the docs](https://x.y) and `just build`")).toBe(
-      "See the docs and just build",
-    );
+    expect(releaseNotes("See [the docs](https://x.y) and `just build`")).toBe("See the docs and just build");
     expect(releaseNotes("[Compare to previous version](https://x)\n### Features")).toBe("Features");
   });
 

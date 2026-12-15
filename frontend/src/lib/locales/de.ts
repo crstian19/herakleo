@@ -19,9 +19,11 @@ const de: Messages = {
   "settings.browsePagesHint": "Seiten mit 60 Sendern. Flüssig auf jedem Computer.",
   "settings.browseScroll": "Endloses Scrollen",
   "settings.browseScrollHint": "Weiterscrollen ohne Seitenwechsel; Sender werden nachgeladen.",
-  "settings.browseScrollWarning": "Bei Listen mit vielen Sendern kann die App langsamer werden, vor allem auf schwächeren Computern.",
+  "settings.browseScrollWarning":
+    "Bei Listen mit vielen Sendern kann die App langsamer werden, vor allem auf schwächeren Computern.",
   "settings.effects": "Visuelle Effekte",
-  "settings.effectsHint": "Hintergrundleuchten, Zoom, Schatten und Licht beim Überfahren. Schalte sie aus, wenn die App auf deinem Computer langsam ist.",
+  "settings.effectsHint":
+    "Hintergrundleuchten, Zoom, Schatten und Licht beim Überfahren. Schalte sie aus, wenn die App auf deinem Computer langsam ist.",
   "pager.label": "Seiten",
   "pager.page": "Seite {page} von {pages}",
   "pager.first": "Erste Seite",
@@ -31,26 +33,31 @@ const de: Messages = {
   "shortcuts.pages": "Vorherige / nächste Seite",
   "nav.support": "Projekt unterstützen",
   "support.title": "Herakleo ist ein offenes Projekt",
-  "support.desc": "Es ist kostenlos und der Code liegt auf GitHub. Wenn es dir nützt, kannst du es mit einer Spende am Leben halten.",
+  "support.desc":
+    "Es ist kostenlos und der Code liegt auf GitHub. Wenn es dir nützt, kannst du es mit einer Spende am Leben halten.",
   "support.github": "Code auf GitHub ansehen",
   "support.donate": "Spenden",
   "support.later": "Nicht jetzt",
   "support.opened": "In deinem Browser geöffnet ↗",
   "star.title": "Gefällt dir Herakleo?",
-  "star.desc": "Ein Stern auf GitHub hilft, dass mehr Leute es finden. Die Projektseite öffnet sich in deinem Browser: Drück einfach auf Star.",
+  "star.desc":
+    "Ein Stern auf GitHub hilft, dass mehr Leute es finden. Die Projektseite öffnet sich in deinem Browser: Drück einfach auf Star.",
   "star.button": "Auf GitHub einen Stern geben",
   "star.opened": "In deinem Browser geöffnet ↗ Drück oben rechts auf Star",
   "settings.perf": "Leistung",
-  "settings.perfHint": "Misst, wie flüssig das Scrollen auf diesem Computer läuft, und erstellt einen Bericht für den Entwickler der App.",
+  "settings.perfHint":
+    "Misst, wie flüssig das Scrollen auf diesem Computer läuft, und erstellt einen Bericht für den Entwickler der App.",
   "settings.perfRun": "Scrollen messen",
   "diag.measuring": "Scrolle ein paar Sekunden lang mit dem Mausrad durch die Sender, wie du es sonst auch tust…",
   "diag.title": "Leistungsbericht",
-  "diag.hint": "Kopiere ihn und schicke ihn an den Entwickler der App. Er enthält keine Listen, Sender oder Passwörter.",
+  "diag.hint":
+    "Kopiere ihn und schicke ihn an den Entwickler der App. Er enthält keine Listen, Sender oder Passwörter.",
   "diag.copy": "Bericht kopieren",
   "diag.copied": "Kopiert",
   "nav.shortcuts": "Tastenkürzel",
   "shortcuts.title": "Tastenkürzel",
-  "shortcuts.hint": "Drücke jederzeit ?, um diese Hilfe zu sehen. Mit einer TV-Fernbedienung reichen Pfeiltasten, OK und Zurück.",
+  "shortcuts.hint":
+    "Drücke jederzeit ?, um diese Hilfe zu sehen. Mit einer TV-Fernbedienung reichen Pfeiltasten, OK und Zurück.",
   "shortcuts.close": "Schließen",
   "shortcuts.general": "Allgemein",
   "shortcuts.channels": "Sender",
@@ -99,7 +106,8 @@ const de: Messages = {
   "empty.noResults": "Keine Ergebnisse.",
 
   "toast.playing": "{name} wird mit {player} abgespielt",
-  "toast.effectsAutoOff": "Das Scrollen war langsam, daher sind die visuellen Effekte aus · in Einstellungen → Darstellung wieder einschalten",
+  "toast.effectsAutoOff":
+    "Das Scrollen war langsam, daher sind die visuellen Effekte aus · in Einstellungen → Darstellung wieder einschalten",
   "toast.thePlayer": "dem Player",
   "toast.channelHidden": "{name} ausgeblendet · wiederherstellen unter Einstellungen → Ausgeblendet",
   "toast.channelShown": "{name} ist wieder sichtbar",
@@ -145,7 +153,8 @@ const de: Messages = {
   "dialog.current": "Aktuell",
   "dialog.credentialsWarning":
     "Wenn du die Zugangsdaten änderst, ändern sich die URLs und die Favoriten dieser Liste gehen verloren.",
-  "dialog.passwordForServer": "Um den Server zu wechseln, gib auch das Passwort ein: Das gespeicherte wird nie an einen neuen Server gesendet.",
+  "dialog.passwordForServer":
+    "Um den Server zu wechseln, gib auch das Passwort ein: Das gespeicherte wird nie an einen neuen Server gesendet.",
   "dialog.cancel": "Abbrechen",
   "dialog.save": "Speichern",
   "dialog.add": "Hinzufügen",
@@ -175,7 +184,8 @@ const de: Messages = {
   "settings.playback": "Wiedergabeoptionen",
   "settings.playbackHint": "Sie gelten ab dem nächsten geöffneten Sender.",
   "settings.softwareDecoding": "Software-Dekodierung",
-  "settings.softwareDecodingHint": "Schaltet die Hardwarebeschleunigung aus. Nützlich bei Klötzchen, falschen Farben oder grünem Bild.",
+  "settings.softwareDecodingHint":
+    "Schaltet die Hardwarebeschleunigung aus. Nützlich bei Klötzchen, falschen Farben oder grünem Bild.",
   "settings.cache": "Netzwerk-Cache",
   "settings.cacheHint": "Mehr Sekunden überbrücken Aussetzer besser, aber der Sender startet langsamer.",
   "settings.cacheDefault": "Standard des Players",
@@ -299,7 +309,8 @@ const de: Messages = {
   "settings.privacy": "Datenschutz",
   "settings.telemetry": "Anonyme Nutzungsstatistiken senden",
   "settings.telemetryDnt": "Durch die Variable DO_NOT_TRACK deines Systems ausgeschaltet.",
-  "settings.telemetryHint": "Nur das wird gespeichert: einmal am Tag Version, System, Sprache und eine zufällige ID dieser Installation. Nie deine Listen, Sender oder was du schaust.",
+  "settings.telemetryHint":
+    "Nur das wird gespeichert: einmal am Tag Version, System, Sprache und eine zufällige ID dieser Installation. Nie deine Listen, Sender oder was du schaust.",
   "telemetry.what": "Was gesendet wird",
   "toast.telemetryOn": "Anonyme Statistiken an",
   "toast.telemetryOff": "Es werden keine Statistiken gesendet",
@@ -309,7 +320,8 @@ const de: Messages = {
   "update.kicker": "Neue Version",
   "update.title": "Herakleo {version} ist da",
   "update.current": "Du hast {version}.",
-  "update.installHint": "Sie wird von GitHub geladen, ihre Signatur wird geprüft und Herakleo startet mit der neuen Version neu. Deine Listen und Favoriten bleiben unverändert.",
+  "update.installHint":
+    "Sie wird von GitHub geladen, ihre Signatur wird geprüft und Herakleo startet mit der neuen Version neu. Deine Listen und Favoriten bleiben unverändert.",
   "update.install": "Aktualisieren und neu starten",
   "update.installing": "Wird geladen…",
   "update.later": "Nicht jetzt",
@@ -320,11 +332,15 @@ const de: Messages = {
   "update.via.aur": "Herakleo wurde aus dem AUR installiert: aktualisiere es mit deinem AUR-Helfer.",
   "update.via.scoop": "Herakleo wurde mit Scoop installiert: aktualisiere es mit",
   "update.via.brew": "Herakleo wurde mit Homebrew installiert: aktualisiere es mit",
-  "update.via.flatpak": "Du hast das Flatpak-Paket installiert: lade das neue .flatpak herunter und installiere es mit flatpak install --user.",
-  "update.via.deb": "Du hast das .deb-Paket installiert: lade das neue herunter und installiere es mit sudo apt install ./herakleo_*_amd64.deb.",
-  "update.via.rpm": "Herakleo wurde als Systempaket installiert: lade das neue Paket herunter und installiere es wie das vorige.",
+  "update.via.flatpak":
+    "Du hast das Flatpak-Paket installiert: lade das neue .flatpak herunter und installiere es mit flatpak install --user.",
+  "update.via.deb":
+    "Du hast das .deb-Paket installiert: lade das neue herunter und installiere es mit sudo apt install ./herakleo_*_amd64.deb.",
+  "update.via.rpm":
+    "Herakleo wurde als Systempaket installiert: lade das neue Paket herunter und installiere es wie das vorige.",
   "settings.updates": "Beim Start nach Updates suchen",
-  "settings.updatesHint": "Einmal pro Start fragt Herakleo GitHub nach der neuesten Version. Es wird nichts von dir gesendet.",
+  "settings.updatesHint":
+    "Einmal pro Start fragt Herakleo GitHub nach der neuesten Version. Es wird nichts von dir gesendet.",
   "settings.checkUpdate": "Nach Updates suchen",
   "settings.checkingUpdate": "Suche…",
   "toast.upToDate": "Du hast die neueste Version ({version})",

@@ -10,7 +10,10 @@ const call = (method: string, ...args: unknown[]): Promise<any> => Call.ByName(`
 // Same shape as v2's window.go.main.App, so the method list below stays readable.
 const app = () =>
   new Proxy({} as Record<string, (...args: unknown[]) => Promise<any>>, {
-    get: (_, method: string) => (...args: unknown[]) => call(method, ...args),
+    get:
+      (_, method: string) =>
+      (...args: unknown[]) =>
+        call(method, ...args),
   });
 
 export const backend: Backend = {

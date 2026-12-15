@@ -67,7 +67,12 @@
       const picked = await api.pickPlaylistFile(t("dialog.pickTitle"));
       if (picked) {
         path = picked;
-        if (!name) name = picked.split("/").pop()?.replace(/\.m3u8?$/i, "") ?? "";
+        if (!name)
+          name =
+            picked
+              .split("/")
+              .pop()
+              ?.replace(/\.m3u8?$/i, "") ?? "";
       }
     } catch (err) {
       error = errorMessage(err);
@@ -102,16 +107,24 @@
 <svelte:window onkeydown={(e) => e.key === "Escape" && !busy && onclose()} />
 
 <div class="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/75 p-4 sm:p-6">
-  <form onsubmit={submit} class="relative w-full max-w-md rounded-3xl border border-line bg-[#11111a] p-5 shadow-2xl sm:p-6">
+  <form
+    onsubmit={submit}
+    class="relative w-full max-w-md rounded-3xl border border-line bg-[#11111a] p-5 shadow-2xl sm:p-6"
+  >
     <CloseButton {onclose} disabled={busy} />
-    <h2 class="mb-1 pr-10 text-lg font-semibold">{initial ? t("dialog.editTitle", { name: initial.name }) : t("dialog.addTitle")}</h2>
+    <h2 class="mb-1 pr-10 text-lg font-semibold">
+      {initial ? t("dialog.editTitle", { name: initial.name }) : t("dialog.addTitle")}
+    </h2>
     <p class="mb-5 text-sm text-muted">{t(initial ? "dialog.editHint" : "dialog.addHint")}</p>
 
     {#if !initial}
       <div class="mb-5 grid grid-cols-3 gap-1 rounded-xl bg-white/5 p-1">
         {#each tabs as tab (tab.kind)}
-          <button type="button" class="chip justify-center text-xs" class:is-active={kind === tab.kind} onclick={() => (kind = tab.kind)}
-            >{t(tab.label)}</button
+          <button
+            type="button"
+            class="chip justify-center text-xs"
+            class:is-active={kind === tab.kind}
+            onclick={() => (kind = tab.kind)}>{t(tab.label)}</button
           >
         {/each}
       </div>
@@ -121,16 +134,36 @@
       <input class="field" placeholder={t("dialog.name")} bind:value={name} />
 
       {#if kind === "m3u_url"}
-        <input class="field" type="url" placeholder={keep(initial?.location ?? "", "https://provider.tv/list.m3u")} bind:value={url} />
+        <input
+          class="field"
+          type="url"
+          placeholder={keep(initial?.location ?? "", "https://provider.tv/list.m3u")}
+          bind:value={url}
+        />
       {:else if kind === "m3u_file"}
         <div class="flex gap-2">
-          <input class="field truncate" placeholder={keep(initial?.location ?? "", t("dialog.noFile"))} readonly value={path} />
+          <input
+            class="field truncate"
+            placeholder={keep(initial?.location ?? "", t("dialog.noFile"))}
+            readonly
+            value={path}
+          />
           <button type="button" class="btn-ghost shrink-0" onclick={pick}>{t("dialog.choose")}</button>
         </div>
       {:else}
-        <input class="field" type="url" placeholder={keep(initial?.location ?? "", "http://server:8080")} bind:value={server} />
+        <input
+          class="field"
+          type="url"
+          placeholder={keep(initial?.location ?? "", "http://server:8080")}
+          bind:value={server}
+        />
         <div class="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
-          <input class="field" placeholder={t(initial ? "dialog.userKeep" : "dialog.user")} autocomplete="off" bind:value={username} />
+          <input
+            class="field"
+            placeholder={t(initial ? "dialog.userKeep" : "dialog.user")}
+            autocomplete="off"
+            bind:value={username}
+          />
           <input
             class="field"
             type="password"
@@ -173,7 +206,9 @@
 
     <div class="mt-6 flex justify-end gap-2">
       <button type="button" class="btn-ghost" onclick={onclose} disabled={busy}>{t("dialog.cancel")}</button>
-      <button class="btn-accent" disabled={!valid || busy}>{t(busy ? "dialog.loading" : initial ? "dialog.save" : "dialog.add")}</button>
+      <button class="btn-accent" disabled={!valid || busy}
+        >{t(busy ? "dialog.loading" : initial ? "dialog.save" : "dialog.add")}</button
+      >
     </div>
   </form>
 </div>

@@ -11,9 +11,7 @@ describe("exitText", () => {
       at: 0,
       log: ["[curl] HTTP error 403", "Failed to open http://h/…."],
     };
-    expect(exitText(e)).toBe(
-      "La 1 · mpv · exit 2 · 1s\n[curl] HTTP error 403\nFailed to open http://h/….",
-    );
+    expect(exitText(e)).toBe("La 1 · mpv · exit 2 · 1s\n[curl] HTTP error 403\nFailed to open http://h/….");
     expect(exitText({ ...e, log: null })).toBe("La 1 · mpv · exit 2 · 1s");
   });
 });

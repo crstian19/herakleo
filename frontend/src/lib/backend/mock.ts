@@ -1,26 +1,96 @@
-import type { AppSettings, Backend, Channel, Episode, MediaType, PlayerExit, Programme, Reminder, SourceInfo } from "../types";
+import type {
+  AppSettings,
+  Backend,
+  Channel,
+  Episode,
+  MediaType,
+  PlayerExit,
+  Programme,
+  Reminder,
+  SourceInfo,
+} from "../types";
 
 // In-memory backend for working on the UI in a plain browser (`bun run dev:mock`).
 // Enough groups to exercise the sidebar filter; real lists often have hundreds.
 const groups = [
-  "News", "Sports", "Movies", "Kids", "Music", "Documentaries",
-  "ES | Noticias", "ES | Deportes", "ES | Cine", "ES | Series", "ES | Infantil", "ES | Música",
-  "UK | News", "UK | Sport", "UK | Entertainment", "FR | Actualités", "FR | Sport", "FR | Cinéma",
-  "DE | Nachrichten", "DE | Sport", "DE | Filme", "IT | Notizie", "IT | Sport", "IT | Cinema",
-  "PT | Notícias", "PT | Desporto", "LaLiga", "Premier League", "Champions League", "Formula 1",
-  "Tennis", "Golf", "Nature", "History", "Cooking", "Travel", "Religion", "Shopping", "Radio", "4K UHD",
+  "News",
+  "Sports",
+  "Movies",
+  "Kids",
+  "Music",
+  "Documentaries",
+  "ES | Noticias",
+  "ES | Deportes",
+  "ES | Cine",
+  "ES | Series",
+  "ES | Infantil",
+  "ES | Música",
+  "UK | News",
+  "UK | Sport",
+  "UK | Entertainment",
+  "FR | Actualités",
+  "FR | Sport",
+  "FR | Cinéma",
+  "DE | Nachrichten",
+  "DE | Sport",
+  "DE | Filme",
+  "IT | Notizie",
+  "IT | Sport",
+  "IT | Cinema",
+  "PT | Notícias",
+  "PT | Desporto",
+  "LaLiga",
+  "Premier League",
+  "Champions League",
+  "Formula 1",
+  "Tennis",
+  "Golf",
+  "Nature",
+  "History",
+  "Cooking",
+  "Travel",
+  "Religion",
+  "Shopping",
+  "Radio",
+  "4K UHD",
 ];
 const names = [
-  "La 1", "La 2", "Antena 3", "Cuatro", "Telecinco", "laSexta", "24h", "Teledeporte",
-  "Clan", "Boing", "Paramount", "Cosmo", "AXN", "TNT", "Calle 13", "Discovery",
-  "National Geographic", "Historia", "Odisea", "MTV", "Sol Música", "Euronews",
-  "BBC World", "CNN", "France 24", "DW", "Eurosport", "Real Madrid TV", "Barça TV",
+  "La 1",
+  "La 2",
+  "Antena 3",
+  "Cuatro",
+  "Telecinco",
+  "laSexta",
+  "24h",
+  "Teledeporte",
+  "Clan",
+  "Boing",
+  "Paramount",
+  "Cosmo",
+  "AXN",
+  "TNT",
+  "Calle 13",
+  "Discovery",
+  "National Geographic",
+  "Historia",
+  "Odisea",
+  "MTV",
+  "Sol Música",
+  "Euronews",
+  "BBC World",
+  "CNN",
+  "France 24",
+  "DW",
+  "Eurosport",
+  "Real Madrid TV",
+  "Barça TV",
 ];
 
 const now = Math.floor(Date.now() / 1000);
 // `?channels=5000` in the URL fakes a big list (e.g. to exercise the virtualised grid).
 const count = Number(new URLSearchParams(globalThis.location?.search ?? "").get("channels")) || groups.length * 3;
-const channelName = (i: number) => (i < names.length ? names[i]! : `${names[i % names.length]} ${Math.floor(i / names.length) + 1}`);
+const channelName = (i: number) =>
+  i < names.length ? names[i]! : `${names[i % names.length]} ${Math.floor(i / names.length) + 1}`;
 
 const sources: SourceInfo[] = [
   {
@@ -59,8 +129,26 @@ const sources: SourceInfo[] = [
   },
 ];
 
-const films = ["Viaje a la Luna", "El último tren", "Mar adentro", "La isla", "Noche en Madrid", "El faro", "Tierra roja", "Cuarto oscuro"];
-const shows2 = ["Los vecinos", "Distrito 9", "La oficina", "Agentes", "Hospital central", "El internado", "Mareas", "Sombras"];
+const films = [
+  "Viaje a la Luna",
+  "El último tren",
+  "Mar adentro",
+  "La isla",
+  "Noche en Madrid",
+  "El faro",
+  "Tierra roja",
+  "Cuarto oscuro",
+];
+const shows2 = [
+  "Los vecinos",
+  "Distrito 9",
+  "La oficina",
+  "Agentes",
+  "Hospital central",
+  "El internado",
+  "Mareas",
+  "Sombras",
+];
 const vod = (media: MediaType, i: number, name: string, group: string): Channel => ({
   id: `${media}-${i}`,
   sourceId: "demo",
@@ -83,19 +171,43 @@ const channels: Channel[] = [
     hidden: false,
     media: "live" as const,
   })),
-  ...Array.from({ length: 24 }, (_, i) => vod("movie", i, `${films[i % films.length]}${i >= films.length ? ` ${Math.floor(i / films.length) + 1}` : ""}`, ["Estrenos", "Drama", "Comedia"][i % 3]!)),
+  ...Array.from({ length: 24 }, (_, i) =>
+    vod(
+      "movie",
+      i,
+      `${films[i % films.length]}${i >= films.length ? ` ${Math.floor(i / films.length) + 1}` : ""}`,
+      ["Estrenos", "Drama", "Comedia"][i % 3]!,
+    ),
+  ),
   ...Array.from({ length: 8 }, (_, i) => vod("series", i, shows2[i]!, ["Drama", "Comedia"][i % 2]!)),
 ];
 const episodesOf = (id: string): Episode[] =>
   Array.from({ length: 3 }, (_, s) =>
-    Array.from({ length: 6 }, (_, e) => ({ id: `${id}-${s + 1}-${e + 1}`, season: s + 1, number: e + 1, title: `Capítulo ${e + 1}`, plot: e % 2 ? "" : "Episodio de prueba del modo demo." })),
+    Array.from({ length: 6 }, (_, e) => ({
+      id: `${id}-${s + 1}-${e + 1}`,
+      season: s + 1,
+      number: e + 1,
+      title: `Capítulo ${e + 1}`,
+      plot: e % 2 ? "" : "Episodio de prueba del modo demo.",
+    })),
   ).flat();
 const hiddenGroups = new Set<string>();
 let reminders: Reminder[] = [];
 
 // A fake schedule: blocks of 30 to 90 minutes from the last full hour, the
 // same for a channel every time. One channel in five has no guide.
-const shows = ["Telediario", "El tiempo", "Cine de barrio", "Documental", "Fútbol: previa", "Concierto", "Noticias 24h", "Serie: capítulo 3", "Magazine", "Dibujos"];
+const shows = [
+  "Telediario",
+  "El tiempo",
+  "Cine de barrio",
+  "Documental",
+  "Fútbol: previa",
+  "Concierto",
+  "Noticias 24h",
+  "Serie: capítulo 3",
+  "Magazine",
+  "Dibujos",
+];
 function guideFor(id: string): Programme[] {
   const i = Number(id.split("-")[1]);
   if (!Number.isInteger(i) || i % 5 === 4) return [];
@@ -103,7 +215,13 @@ function guideFor(id: string): Programme[] {
   let start = Math.floor(Date.now() / 3_600_000) * 3600 - 3600;
   for (let k = 0; out.length < 30; k++) {
     const stop = start + 1800 * (1 + ((i + k) % 3));
-    if (stop > Date.now() / 1000) out.push({ start, stop, title: shows[(i + k) % shows.length]!, desc: k % 2 ? "" : "Programa de prueba del modo demo." });
+    if (stop > Date.now() / 1000)
+      out.push({
+        start,
+        stop,
+        title: shows[(i + k) % shows.length]!,
+        desc: k % 2 ? "" : "Programa de prueba del modo demo.",
+      });
     start = stop;
   }
   return out;
@@ -175,7 +293,10 @@ export const backend: Backend = {
           );
     const anyMedia = !q.media || q.view === "history" || q.view === "hidden";
     hits = hits.filter(
-      (c) => (anyMedia || c.media === q.media) && (!q.group || c.group === q.group) && (!needle || c.name.toLowerCase().includes(needle)),
+      (c) =>
+        (anyMedia || c.media === q.media) &&
+        (!q.group || c.group === q.group) &&
+        (!needle || c.name.toLowerCase().includes(needle)),
     );
     if (q.view !== "history" && q.sort) {
       hits = [...hits].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -242,7 +363,8 @@ export const backend: Backend = {
     return delay(reminders);
   },
   listReminders: () => delay(reminders),
-  seriesEpisodes: (id) => (channels.find((c) => c.id === id)?.container ? delay(episodesOf(id)) : Promise.reject("not_a_series")),
+  seriesEpisodes: (id) =>
+    channels.find((c) => c.id === id)?.container ? delay(episodesOf(id)) : Promise.reject("not_a_series"),
   playEpisode: (id) => {
     history = [id, ...history.filter((x) => x !== id)].slice(0, 50);
     return delay(undefined);
@@ -264,7 +386,8 @@ export const backend: Backend = {
       current: settings.version,
       latest: "9.9.9",
       available: mode !== "none",
-      notes: "## Features\n\n- **update**: the app updates itself ([abc1234](https://example.com))\n\n**Full changes**: https://example.com",
+      notes:
+        "## Features\n\n- **update**: the app updates itself ([abc1234](https://example.com))\n\n**Full changes**: https://example.com",
       mode: mode === "none" ? "install" : (mode as "install" | "command" | "download"),
       manager: mode === "command" ? "aur" : "",
       command: mode === "command" ? "yay -S herakleo-bin" : "",

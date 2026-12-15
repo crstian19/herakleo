@@ -20,9 +20,11 @@ const fr: Messages = {
   "settings.browsePagesHint": "Pages de 60 chaînes. Fluide sur tout ordinateur.",
   "settings.browseScroll": "Défilement infini",
   "settings.browseScrollHint": "Faites défiler sans changer de page ; les chaînes se chargent au fur et à mesure.",
-  "settings.browseScrollWarning": "Avec des listes de nombreuses chaînes, l’app peut ralentir, surtout sur les ordinateurs peu puissants.",
+  "settings.browseScrollWarning":
+    "Avec des listes de nombreuses chaînes, l’app peut ralentir, surtout sur les ordinateurs peu puissants.",
   "settings.effects": "Effets visuels",
-  "settings.effectsHint": "Halo de fond, zoom, ombres et lumière au survol. Désactivez-les si l’app est lente sur votre ordinateur.",
+  "settings.effectsHint":
+    "Halo de fond, zoom, ombres et lumière au survol. Désactivez-les si l’app est lente sur votre ordinateur.",
   "pager.label": "Pages",
   "pager.page": "Page {page} sur {pages}",
   "pager.first": "Première page",
@@ -32,26 +34,31 @@ const fr: Messages = {
   "shortcuts.pages": "Page précédente / suivante",
   "nav.support": "Soutenir le projet",
   "support.title": "Herakleo est un projet ouvert",
-  "support.desc": "Il est gratuit et son code est sur GitHub. S’il vous est utile, vous pouvez aider à le faire vivre avec un don.",
+  "support.desc":
+    "Il est gratuit et son code est sur GitHub. S’il vous est utile, vous pouvez aider à le faire vivre avec un don.",
   "support.github": "Voir le code sur GitHub",
   "support.donate": "Faire un don",
   "support.later": "Pas maintenant",
   "support.opened": "Ouvert dans votre navigateur ↗",
   "star.title": "Herakleo vous plaît ?",
-  "star.desc": "Une étoile sur GitHub aide plus de gens à le découvrir. La page du projet s’ouvre dans votre navigateur : il suffit de cliquer sur Star.",
+  "star.desc":
+    "Une étoile sur GitHub aide plus de gens à le découvrir. La page du projet s’ouvre dans votre navigateur : il suffit de cliquer sur Star.",
   "star.button": "Mettre une étoile sur GitHub",
   "star.opened": "Ouvert dans votre navigateur ↗ Cliquez sur Star en haut à droite",
   "settings.perf": "Performances",
-  "settings.perfHint": "Mesure la fluidité du défilement sur cet ordinateur et crée un rapport à envoyer au développeur de l’app.",
+  "settings.perfHint":
+    "Mesure la fluidité du défilement sur cet ordinateur et crée un rapport à envoyer au développeur de l’app.",
   "settings.perfRun": "Mesurer le défilement",
   "diag.measuring": "Faites défiler les chaînes avec la molette pendant quelques secondes, comme d’habitude…",
   "diag.title": "Rapport de performances",
-  "diag.hint": "Copiez-le et envoyez-le au développeur de l’app. Il ne contient ni listes, ni chaînes, ni mots de passe.",
+  "diag.hint":
+    "Copiez-le et envoyez-le au développeur de l’app. Il ne contient ni listes, ni chaînes, ni mots de passe.",
   "diag.copy": "Copier le rapport",
   "diag.copied": "Copié",
   "nav.shortcuts": "Raccourcis clavier",
   "shortcuts.title": "Raccourcis clavier",
-  "shortcuts.hint": "Appuyez sur ? à tout moment pour afficher cette aide. Avec une télécommande, les flèches, OK et retour suffisent.",
+  "shortcuts.hint":
+    "Appuyez sur ? à tout moment pour afficher cette aide. Avec une télécommande, les flèches, OK et retour suffisent.",
   "shortcuts.close": "Fermer",
   "shortcuts.general": "Général",
   "shortcuts.channels": "Chaînes",
@@ -100,7 +107,8 @@ const fr: Messages = {
   "empty.noResults": "Aucun résultat.",
 
   "toast.playing": "Lecture de {name} dans {player}",
-  "toast.effectsAutoOff": "Le défilement était lent, les effets visuels sont donc désactivés · réactive-les dans Paramètres → Apparence",
+  "toast.effectsAutoOff":
+    "Le défilement était lent, les effets visuels sont donc désactivés · réactive-les dans Paramètres → Apparence",
   "toast.thePlayer": "le lecteur",
   "toast.channelHidden": "{name} masquée · à retrouver dans Paramètres → Masqués",
   "toast.channelShown": "{name} est de nouveau visible",
@@ -145,7 +153,8 @@ const fr: Messages = {
   "dialog.keep": "{current} (vide = inchangé)",
   "dialog.current": "Actuel",
   "dialog.credentialsWarning": "Changer les identifiants modifie les URL et fait perdre les favoris de cette liste.",
-  "dialog.passwordForServer": "Pour changer de serveur, saisissez aussi le mot de passe : celui enregistré n’est jamais envoyé à un nouveau serveur.",
+  "dialog.passwordForServer":
+    "Pour changer de serveur, saisissez aussi le mot de passe : celui enregistré n’est jamais envoyé à un nouveau serveur.",
   "dialog.cancel": "Annuler",
   "dialog.save": "Enregistrer",
   "dialog.add": "Ajouter",
@@ -175,7 +184,8 @@ const fr: Messages = {
   "settings.playback": "Options de lecture",
   "settings.playbackHint": "Elles s’appliquent à la prochaine chaîne ouverte.",
   "settings.softwareDecoding": "Décodage logiciel",
-  "settings.softwareDecodingHint": "Désactive l’accélération matérielle. À utiliser si vous voyez des blocs, des couleurs bizarres ou une image verte.",
+  "settings.softwareDecodingHint":
+    "Désactive l’accélération matérielle. À utiliser si vous voyez des blocs, des couleurs bizarres ou une image verte.",
   "settings.cache": "Cache réseau",
   "settings.cacheHint": "Plus de secondes encaissent mieux les coupures, mais la chaîne met plus de temps à démarrer.",
   "settings.cacheDefault": "Valeur du lecteur",
@@ -299,7 +309,8 @@ const fr: Messages = {
   "settings.privacy": "Confidentialité",
   "settings.telemetry": "Envoyer des statistiques d’utilisation anonymes",
   "settings.telemetryDnt": "Désactivées par la variable DO_NOT_TRACK de votre système.",
-  "settings.telemetryHint": "C’est tout ce qui est conservé : une fois par jour, la version, le système, la langue et un identifiant aléatoire de cette installation. Jamais vos listes, vos chaînes ni ce que vous regardez.",
+  "settings.telemetryHint":
+    "C’est tout ce qui est conservé : une fois par jour, la version, le système, la langue et un identifiant aléatoire de cette installation. Jamais vos listes, vos chaînes ni ce que vous regardez.",
   "telemetry.what": "Ce qui est envoyé",
   "toast.telemetryOn": "Statistiques anonymes activées",
   "toast.telemetryOff": "Aucune statistique ne sera envoyée",
@@ -309,7 +320,8 @@ const fr: Messages = {
   "update.kicker": "Nouvelle version",
   "update.title": "Herakleo {version} est disponible",
   "update.current": "Vous avez la {version}.",
-  "update.installHint": "Elle est téléchargée depuis GitHub, sa signature est vérifiée et Herakleo redémarre sur la nouvelle version. Vos listes et favoris ne sont pas touchés.",
+  "update.installHint":
+    "Elle est téléchargée depuis GitHub, sa signature est vérifiée et Herakleo redémarre sur la nouvelle version. Vos listes et favoris ne sont pas touchés.",
   "update.install": "Mettre à jour et redémarrer",
   "update.installing": "Téléchargement…",
   "update.later": "Plus tard",
@@ -320,11 +332,15 @@ const fr: Messages = {
   "update.via.aur": "Herakleo a été installé depuis l'AUR : mettez-le à jour avec votre assistant AUR.",
   "update.via.scoop": "Herakleo a été installé avec Scoop : mettez-le à jour avec",
   "update.via.brew": "Herakleo a été installé avec Homebrew : mettez-le à jour avec",
-  "update.via.flatpak": "Vous avez installé le paquet Flatpak : téléchargez le nouveau .flatpak et installez-le avec flatpak install --user.",
-  "update.via.deb": "Vous avez installé le paquet .deb : téléchargez le nouveau et installez-le avec sudo apt install ./herakleo_*_amd64.deb.",
-  "update.via.rpm": "Herakleo a été installé comme paquet système : téléchargez le nouveau paquet et installez-le comme le précédent.",
+  "update.via.flatpak":
+    "Vous avez installé le paquet Flatpak : téléchargez le nouveau .flatpak et installez-le avec flatpak install --user.",
+  "update.via.deb":
+    "Vous avez installé le paquet .deb : téléchargez le nouveau et installez-le avec sudo apt install ./herakleo_*_amd64.deb.",
+  "update.via.rpm":
+    "Herakleo a été installé comme paquet système : téléchargez le nouveau paquet et installez-le comme le précédent.",
   "settings.updates": "Rechercher les mises à jour au démarrage",
-  "settings.updatesHint": "À chaque démarrage, Herakleo demande à GitHub la dernière version. Rien de vous n'est envoyé.",
+  "settings.updatesHint":
+    "À chaque démarrage, Herakleo demande à GitHub la dernière version. Rien de vous n'est envoyé.",
   "settings.checkUpdate": "Rechercher les mises à jour",
   "settings.checkingUpdate": "Recherche…",
   "toast.upToDate": "Vous avez la dernière version ({version})",

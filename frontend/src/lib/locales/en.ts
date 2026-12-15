@@ -19,9 +19,11 @@ const en: Messages = {
   "settings.browsePagesHint": "Pages of 60 channels. Smooth on any computer.",
   "settings.browseScroll": "Infinite scroll",
   "settings.browseScrollHint": "Keep scrolling without turning pages; channels load as you go.",
-  "settings.browseScrollWarning": "With lists of many channels the app may get slower, especially on less powerful computers.",
+  "settings.browseScrollWarning":
+    "With lists of many channels the app may get slower, especially on less powerful computers.",
   "settings.effects": "Visual effects",
-  "settings.effectsHint": "Background glow, zoom, shadows and light on hover. Turn them off if the app is slow on your computer.",
+  "settings.effectsHint":
+    "Background glow, zoom, shadows and light on hover. Turn them off if the app is slow on your computer.",
   "pager.label": "Pages",
   "pager.page": "Page {page} of {pages}",
   "pager.first": "First page",
@@ -31,7 +33,8 @@ const en: Messages = {
   "shortcuts.pages": "Previous / next page",
   "nav.support": "Support the project",
   "support.title": "Herakleo is an open project",
-  "support.desc": "It's free and its code is on GitHub. If you find it useful, you can help keep it going with a donation.",
+  "support.desc":
+    "It's free and its code is on GitHub. If you find it useful, you can help keep it going with a donation.",
   "support.github": "See the code on GitHub",
   "support.donate": "Donate",
   "support.later": "Not now",
@@ -41,7 +44,8 @@ const en: Messages = {
   "star.button": "Star it on GitHub",
   "star.opened": "Opened in your browser ↗ Press Star at the top right",
   "settings.perf": "Performance",
-  "settings.perfHint": "Measures how scrolling performs on this computer and builds a report to send to the app's developer.",
+  "settings.perfHint":
+    "Measures how scrolling performs on this computer and builds a report to send to the app's developer.",
   "settings.perfRun": "Measure scrolling",
   "diag.measuring": "Scroll the channels with the mouse wheel for a few seconds, as you normally would…",
   "diag.title": "Performance report",
@@ -144,7 +148,8 @@ const en: Messages = {
   "dialog.keep": "{current} (empty = unchanged)",
   "dialog.current": "Current",
   "dialog.credentialsWarning": "Changing the credentials changes the URLs, so this list's favourites are lost.",
-  "dialog.passwordForServer": "To change the server, enter the password too: the saved one is never sent to a new server.",
+  "dialog.passwordForServer":
+    "To change the server, enter the password too: the saved one is never sent to a new server.",
   "dialog.cancel": "Cancel",
   "dialog.save": "Save",
   "dialog.add": "Add",
@@ -174,7 +179,8 @@ const en: Messages = {
   "settings.playback": "Playback options",
   "settings.playbackHint": "They apply from the next channel you open.",
   "settings.softwareDecoding": "Software decoding",
-  "settings.softwareDecodingHint": "Turns off hardware acceleration. Use it if you see blocks, odd colours or a green picture.",
+  "settings.softwareDecodingHint":
+    "Turns off hardware acceleration. Use it if you see blocks, odd colours or a green picture.",
   "settings.cache": "Network cache",
   "settings.cacheHint": "More seconds ride out drops better, but the channel takes longer to start.",
   "settings.cacheDefault": "Player default",
@@ -186,7 +192,8 @@ const en: Messages = {
   "settings.notInstalled": "not installed",
   "settings.loading": "Loading…",
   "settings.hidden": "Hidden",
-  "settings.hiddenHint": "Hide groups from the sidebar and channels from their card. Groups are hidden by name across all lists.",
+  "settings.hiddenHint":
+    "Hide groups from the sidebar and channels from their card. Groups are hidden by name across all lists.",
   "settings.noHiddenGroups": "No hidden groups.",
   "settings.showAgain": "Show again",
   "settings.showHiddenChannels": "See hidden channels",
@@ -297,7 +304,8 @@ const en: Messages = {
   "settings.privacy": "Privacy",
   "settings.telemetry": "Send anonymous usage statistics",
   "settings.telemetryDnt": "Turned off by the DO_NOT_TRACK variable on your system.",
-  "settings.telemetryHint": "This is all that is stored: once a day, the version, system, language and a random ID for this install. Never your lists, channels or what you watch.",
+  "settings.telemetryHint":
+    "This is all that is stored: once a day, the version, system, language and a random ID for this install. Never your lists, channels or what you watch.",
   "telemetry.what": "What is sent",
   "toast.telemetryOn": "Anonymous statistics on",
   "toast.telemetryOff": "No statistics will be sent",
@@ -307,7 +315,8 @@ const en: Messages = {
   "update.kicker": "New version",
   "update.title": "Herakleo {version} is out",
   "update.current": "You have {version}.",
-  "update.installHint": "It downloads from GitHub, its signature is checked and Herakleo restarts on the new version. Your lists and favourites are left alone.",
+  "update.installHint":
+    "It downloads from GitHub, its signature is checked and Herakleo restarts on the new version. Your lists and favourites are left alone.",
   "update.install": "Update and restart",
   "update.installing": "Downloading…",
   "update.later": "Not now",
@@ -318,9 +327,12 @@ const en: Messages = {
   "update.via.aur": "Herakleo was installed from the AUR: update it with your AUR helper.",
   "update.via.scoop": "Herakleo was installed with Scoop: update it with",
   "update.via.brew": "Herakleo was installed with Homebrew: update it with",
-  "update.via.flatpak": "You installed the Flatpak bundle: download the new .flatpak and install it with flatpak install --user.",
-  "update.via.deb": "You installed the .deb package: download the new one and install it with sudo apt install ./herakleo_*_amd64.deb.",
-  "update.via.rpm": "Herakleo was installed as a system package: download the new package and install it like the last one.",
+  "update.via.flatpak":
+    "You installed the Flatpak bundle: download the new .flatpak and install it with flatpak install --user.",
+  "update.via.deb":
+    "You installed the .deb package: download the new one and install it with sudo apt install ./herakleo_*_amd64.deb.",
+  "update.via.rpm":
+    "Herakleo was installed as a system package: download the new package and install it like the last one.",
   "settings.updates": "Check for updates on start",
   "settings.updatesHint": "Once per start, Herakleo asks GitHub for the latest version. Nothing of yours is sent.",
   "settings.checkUpdate": "Check for updates",

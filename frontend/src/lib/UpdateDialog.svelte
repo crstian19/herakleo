@@ -77,7 +77,9 @@
   >
     {#if !busy}<CloseButton onclose={close} />{/if}
     <p class="text-xs font-semibold tracking-wider text-accent uppercase">{t("update.kicker")}</p>
-    <h2 id="update-title" class="mt-1 mb-1 pr-10 text-xl font-semibold">{t("update.title", { version: info.latest })}</h2>
+    <h2 id="update-title" class="mt-1 mb-1 pr-10 text-xl font-semibold">
+      {t("update.title", { version: info.latest })}
+    </h2>
     <p class="mb-4 text-sm text-muted">{t("update.current", { version: info.current })}</p>
 
     {#if notes}
@@ -90,19 +92,29 @@
     {:else if info.mode === "command"}
       <p class="mb-2 text-sm text-muted">{managerHint}</p>
       <div class="mb-4 flex items-center gap-2">
-        <code bind:this={cmd} class="flex-1 rounded-xl border border-line bg-black/40 px-3 py-2 font-mono text-sm select-all">{info.command}</code>
-        <button class="btn-ghost px-3 py-2 text-sm" onclick={copy}>{copied ? t("diag.copied") : t("update.copy")}</button>
+        <code
+          bind:this={cmd}
+          class="flex-1 rounded-xl border border-line bg-black/40 px-3 py-2 font-mono text-sm select-all"
+          >{info.command}</code
+        >
+        <button class="btn-ghost px-3 py-2 text-sm" onclick={copy}
+          >{copied ? t("diag.copied") : t("update.copy")}</button
+        >
       </div>
     {:else}
       <p class="mb-4 text-sm text-muted">{managerHint}</p>
     {/if}
 
     {#if error}
-      <p class="mb-4 rounded-xl border border-red-500/30 bg-[#2a0f12] px-3 py-2 text-sm text-red-200" role="alert">{error}</p>
+      <p class="mb-4 rounded-xl border border-red-500/30 bg-[#2a0f12] px-3 py-2 text-sm text-red-200" role="alert">
+        {error}
+      </p>
     {/if}
 
     <div class="flex flex-wrap items-center justify-end gap-2">
-      <button class="btn-ghost mr-auto px-3 py-1.5 text-sm text-muted" disabled={busy} onclick={skip}>{t("update.skip")}</button>
+      <button class="btn-ghost mr-auto px-3 py-1.5 text-sm text-muted" disabled={busy} onclick={skip}
+        >{t("update.skip")}</button
+      >
       <button class="btn-ghost px-4 py-1.5 text-sm" disabled={busy} onclick={close}>{t("update.later")}</button>
       {#if info.mode === "install"}
         <button class="btn-accent px-4 py-1.5 text-sm" disabled={busy} onclick={install}>

@@ -29,7 +29,8 @@ const isLocale = (v: string): v is Locale => v in catalogues;
 
 /** The first system language we have a catalogue for; English otherwise. */
 export function systemLocale(): Locale {
-  const wanted = typeof navigator === "undefined" ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
+  const wanted =
+    typeof navigator === "undefined" ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
   for (const tag of wanted) {
     const base = tag?.toLowerCase().split("-")[0] ?? "";
     if (isLocale(base)) return base;

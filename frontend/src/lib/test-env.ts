@@ -9,11 +9,7 @@ export interface FakeEnv {
   reducedMotion?: boolean;
 }
 
-export function stubEnv({
-  languages = ["en-US"],
-  storage = {},
-  reducedMotion = false,
-}: FakeEnv = {}) {
+export function stubEnv({ languages = ["en-US"], storage = {}, reducedMotion = false }: FakeEnv = {}) {
   const html = { lang: "", dataset: {} as Record<string, string> };
   const store = new Map(Object.entries(storage ?? {}));
   const fail = () => {
