@@ -62,8 +62,12 @@
     {#if seasons.length > 1}
       <div class="flex gap-1 overflow-x-auto border-b border-line px-5 py-2 sm:px-6" role="tablist">
         {#each seasons as n (n)}
-          <button class="chip w-auto shrink-0 justify-center text-xs whitespace-nowrap" role="tab" aria-selected={season === n} class:is-active={season === n} onclick={() => (season = n)}
-            >{t("series.season", { n })}</button
+          <button
+            class="chip w-auto shrink-0 justify-center text-xs whitespace-nowrap"
+            role="tab"
+            aria-selected={season === n}
+            class:is-active={season === n}
+            onclick={() => (season = n)}>{t("series.season", { n })}</button
           >
         {/each}
       </div>
@@ -80,13 +84,21 @@
         <ul class="space-y-1.5">
           {#each shown as e (e.id)}
             <li>
-              <button class="flex w-full gap-3 rounded-xl bg-white/[0.03] px-3 py-2.5 text-left hover:bg-white/[0.07]" onclick={() => onplay(series, e)}>
+              <button
+                class="flex w-full gap-3 rounded-xl bg-white/[0.03] px-3 py-2.5 text-left hover:bg-white/[0.07]"
+                onclick={() => onplay(series, e)}
+              >
                 <span class="w-8 shrink-0 pt-0.5 text-sm text-muted tabular-nums">{e.number || "·"}</span>
                 <span class="min-w-0 flex-1">
                   <span class="block font-medium">{e.title || t("series.episode", { n: e.number })}</span>
                   {#if e.plot}<span class="mt-0.5 line-clamp-2 block text-sm text-muted">{e.plot}</span>{/if}
                 </span>
-                <svg class="size-4 shrink-0 self-center text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                <svg
+                  class="size-4 shrink-0 self-center text-accent"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"><path d="M8 5v14l11-7z" /></svg
+                >
               </button>
             </li>
           {/each}

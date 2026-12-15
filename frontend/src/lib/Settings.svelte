@@ -1,6 +1,16 @@
 <script lang="ts">
   import { api, type AppSettings, type PlaybackOptions, type SettingsPatch, type SourceInfo } from "./api";
-  import { ago, currentLocale, date, localeNames, setLanguage, systemLocale, t, type Locale, type MessageKey } from "./i18n.svelte";
+  import {
+    ago,
+    currentLocale,
+    date,
+    localeNames,
+    setLanguage,
+    systemLocale,
+    t,
+    type Locale,
+    type MessageKey,
+  } from "./i18n.svelte";
   import { accents, prefs, savePrefs, setAccent, setEffects } from "./prefs.svelte";
 
   const browseModes = [
@@ -99,7 +109,11 @@
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <h3 class="section-title">{t("settings.lists")}</h3>
       <div class="flex gap-2">
-        <button class="btn-ghost px-3 py-1.5 text-sm" disabled={refreshing !== "" || !sources.some((s) => s.enabled)} onclick={onrefreshall}>
+        <button
+          class="btn-ghost px-3 py-1.5 text-sm"
+          disabled={refreshing !== "" || !sources.some((s) => s.enabled)}
+          onclick={onrefreshall}
+        >
           {t("settings.refreshAll")}
         </button>
         <button class="btn-accent px-3 py-1.5 text-sm" onclick={onadd}>{t("settings.addList")}</button>
@@ -107,13 +121,18 @@
     </div>
 
     {#if sources.length === 0}
-      <p class="rounded-2xl border border-dashed border-line px-4 py-8 text-center text-sm text-muted">{t("settings.noLists")}</p>
+      <p class="rounded-2xl border border-dashed border-line px-4 py-8 text-center text-sm text-muted">
+        {t("settings.noLists")}
+      </p>
     {:else}
       <ul class="space-y-2">
         {#each sources as s (s.id)}
           {@const acc = account(s)}
           <li class="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center">
-            <label class="flex shrink-0 cursor-pointer items-center" title={t(s.enabled ? "settings.disable" : "settings.enable")}>
+            <label
+              class="flex shrink-0 cursor-pointer items-center"
+              title={t(s.enabled ? "settings.disable" : "settings.enable")}
+            >
               <input
                 type="checkbox"
                 class="size-4 accent-accent"
@@ -125,28 +144,39 @@
             <div class="min-w-0 flex-1" class:opacity-75={!s.enabled}>
               <div class="flex flex-wrap items-center gap-2">
                 <p class="truncate font-semibold">{s.name}</p>
-                <span class="shrink-0 rounded-full border border-line px-2 py-0.5 text-[0.65rem] tracking-wider text-muted uppercase"
+                <span
+                  class="shrink-0 rounded-full border border-line px-2 py-0.5 text-[0.65rem] tracking-wider text-muted uppercase"
                   >{t(kindKey[s.kind])}</span
                 >
                 {#if !s.enabled}
-                  <span class="shrink-0 rounded-full border border-line px-2 py-0.5 text-[0.65rem] tracking-wider text-muted uppercase"
+                  <span
+                    class="shrink-0 rounded-full border border-line px-2 py-0.5 text-[0.65rem] tracking-wider text-muted uppercase"
                     >{t("settings.disabled")}</span
                   >
                 {/if}
                 {#if acc}
-                  <span class="shrink-0 rounded-full border px-2 py-0.5 text-[0.7rem] {toneClass[acc.tone]}">{acc.text}</span>
+                  <span class="shrink-0 rounded-full border px-2 py-0.5 text-[0.7rem] {toneClass[acc.tone]}"
+                    >{acc.text}</span
+                  >
                 {/if}
               </div>
               <p class="mt-0.5 truncate text-sm text-muted" title={s.location}>{s.location || "—"}</p>
               <p class="mt-1 text-xs text-muted tabular-nums">
-                {t("settings.listStats", { n: s.channelCount, when: s.updatedAt ? ago(s.updatedAt) : t("settings.never") })}
+                {t("settings.listStats", {
+                  n: s.channelCount,
+                  when: s.updatedAt ? ago(s.updatedAt) : t("settings.never"),
+                })}
               </p>
               {#if s.movieCount || s.seriesCount}
-                <p class="mt-0.5 text-xs text-muted tabular-nums">{t("settings.vodStats", { movies: s.movieCount, series: s.seriesCount })}</p>
+                <p class="mt-0.5 text-xs text-muted tabular-nums">
+                  {t("settings.vodStats", { movies: s.movieCount, series: s.seriesCount })}
+                </p>
               {/if}
               {#if s.hasGuide}
                 <p class="mt-0.5 text-xs text-muted tabular-nums">
-                  {s.guideUpdatedAt ? t("settings.guideStats", { n: s.guideChannels, when: ago(s.guideUpdatedAt) }) : t("settings.guideNever")}
+                  {s.guideUpdatedAt
+                    ? t("settings.guideStats", { n: s.guideChannels, when: ago(s.guideUpdatedAt) })
+                    : t("settings.guideNever")}
                 </p>
               {/if}
             </div>
@@ -257,13 +287,17 @@
                 <option value={n}>{n === 0 ? t("settings.cacheDefault") : t("settings.cacheSecs", { n })}</option>
               {/each}
             </select>
-            <span class="mt-1 block text-xs text-muted">{supports("cacheSecs") ? t("settings.cacheHint") : unsupported}</span>
+            <span class="mt-1 block text-xs text-muted"
+              >{supports("cacheSecs") ? t("settings.cacheHint") : unsupported}</span
+            >
           </label>
 
           <label class="block" class:opacity-50={!supports("volume")}>
             <span class="mb-1 flex justify-between text-sm">
               <span>{t("settings.volume")}</span>
-              <span class="text-muted tabular-nums">{settings.volume === 0 ? t("settings.volumeDefault") : `${settings.volume} %`}</span>
+              <span class="text-muted tabular-nums"
+                >{settings.volume === 0 ? t("settings.volumeDefault") : `${settings.volume} %`}</span
+              >
             </span>
             <!-- Saved on release ("change"), not on every step of the drag. -->
             <input
@@ -296,7 +330,9 @@
               role="radio"
               aria-checked={prefs.accent === a}
               class="flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors
-                {prefs.accent === a ? 'border-accent/60 bg-accent/10 text-text' : 'border-line text-muted hover:border-line-hi hover:text-text'}"
+                {prefs.accent === a
+                ? 'border-accent/60 bg-accent/10 text-text'
+                : 'border-line text-muted hover:border-line-hi hover:text-text'}"
               onclick={() => setAccent(a)}
             >
               <span class="size-3.5 rounded-full" style="background: {swatch[a]}"></span>
@@ -306,7 +342,9 @@
         </div>
       </div>
 
-      <label class="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <label
+        class="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
         <span class="font-medium">{t("settings.language")}</span>
         <select
           class="field w-auto"
@@ -354,7 +392,10 @@
           {/each}
         </div>
         {#if prefs.browse === "scroll"}
-          <p class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200" role="note">
+          <p
+            class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200"
+            role="note"
+          >
             ⚠ {t("settings.browseScrollWarning")}
           </p>
         {/if}
@@ -418,7 +459,9 @@
     <h3 class="section-title mb-1">{t("settings.privacy")}</h3>
     <p class="mb-3 text-sm text-muted">
       {t("settings.telemetryHint")}
-      <button class="text-accent hover:underline" onclick={() => api.openLink("telemetry")}>{t("telemetry.what")}</button>
+      <button class="text-accent hover:underline" onclick={() => api.openLink("telemetry")}
+        >{t("telemetry.what")}</button
+      >
     </p>
     <label class="flex cursor-pointer items-center gap-3 px-1 text-sm">
       <input
@@ -446,7 +489,11 @@
       <dt class="text-muted">{t("settings.dataDir")}</dt>
       <dd class="font-mono text-xs break-all">{settings?.dataDir ?? ""}</dd>
       <dt class="text-muted">{t("settings.playerRow")}</dt>
-      <dd>{t("settings.playerExternal", { player: settings?.players.find((p) => p.id === settings?.player)?.name ?? "—" })}</dd>
+      <dd>
+        {t("settings.playerExternal", {
+          player: settings?.players.find((p) => p.id === settings?.player)?.name ?? "—",
+        })}
+      </dd>
     </dl>
     <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 px-1">
       <button class="btn-ghost" disabled={updateChecking} onclick={oncheckupdate}

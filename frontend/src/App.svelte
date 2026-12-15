@@ -121,7 +121,9 @@
   let playingId = $state("");
   let view = $state<"channels" | "settings">("channels");
   let appSettings = $state<AppSettings | null>(null);
-  const playerName = $derived(appSettings?.players.find((p) => p.id === appSettings?.player)?.name ?? t("toast.thePlayer"));
+  const playerName = $derived(
+    appSettings?.players.find((p) => p.id === appSettings?.player)?.name ?? t("toast.thePlayer"),
+  );
   // null: closed; { editing: null }: adding; { editing: s }: editing s.
   let dialog = $state<{ editing: SourceInfo | null } | null>(null);
   // Logo URL -> accent colour from the backend ("" when it has none).
@@ -224,7 +226,15 @@
   const logoSrc = api.name === "mock" ? "/logo.svg" : `/logo-${api.name}.png`;
   const enabledSources = $derived(sources.filter((s) => s.enabled));
   const viewTitle = (v: ChannelView) =>
-    t(v === "favorites" ? "view.favorites" : v === "history" ? "view.history" : v === "hidden" ? "view.hidden" : "view.all");
+    t(
+      v === "favorites"
+        ? "view.favorites"
+        : v === "history"
+          ? "view.history"
+          : v === "hidden"
+            ? "view.hidden"
+            : "view.all",
+    );
   const heading = $derived(
     view === "settings"
       ? t("view.settings")
@@ -232,7 +242,11 @@
         ? viewTitle(listView)
         : group ||
           (sources.find((s) => s.id === sourceId)?.name ??
-            (hasVod && media === "movie" ? t("media.movies") : hasVod && media === "series" ? t("media.series") : viewTitle(""))),
+            (hasVod && media === "movie"
+              ? t("media.movies")
+              : hasVod && media === "series"
+                ? t("media.series")
+                : viewTitle(""))),
   );
 
   function notify(text: string, error = false, ms = error ? 6000 : 2500) {
@@ -284,7 +298,11 @@
       // The observer only fires on visibility changes; on tall screens the
       // sentinel can still be in view after a page lands, so keep filling.
       queueMicrotask(() => {
-        if (sentinel && scroller && sentinel.getBoundingClientRect().top < scroller.getBoundingClientRect().bottom + 600) {
+        if (
+          sentinel &&
+          scroller &&
+          sentinel.getBoundingClientRect().top < scroller.getBoundingClientRect().bottom + 600
+        ) {
           loadChannels(false);
         }
       });
@@ -304,7 +322,8 @@
     // Cards are square (aspect-ratio: 1), so a row is one column wide plus the gap.
     const rowH = (parseFloat(tracks[0] ?? "160") || 160) + (parseFloat(style.rowGap) || 0);
     const top =
-      scroller.scrollTop - (gridWrap.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop);
+      scroller.scrollTop -
+      (gridWrap.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop);
     const rows = Math.ceil(channels.length / cols);
     const first = Math.max(0, Math.floor((top - WINDOW_MARGIN) / rowH));
     const last = Math.min(rows, Math.ceil((top + scroller.clientHeight + WINDOW_MARGIN) / rowH));
@@ -531,7 +550,10 @@
   // Asks now/next for the given cards that have no fresh answer yet.
   async function requestGuide(items: Channel[]) {
     if (!anyGuide) return;
-    const ids = items.filter((c) => c.media === "live").map((c) => c.id).filter((id) => (guideUntil.get(id) ?? 0) <= clock);
+    const ids = items
+      .filter((c) => c.media === "live")
+      .map((c) => c.id)
+      .filter((id) => (guideUntil.get(id) ?? 0) <= clock);
     for (let i = 0; i < ids.length; i += 200) {
       const batch = ids.slice(i, i + 200);
       batch.forEach((id) => guideUntil.set(id, clock + 60)); // no repeat while in flight
@@ -582,7 +604,10 @@
 
   async function remind(c: Channel, p: Programme, on: boolean) {
     try {
-      reminders = await api.setReminder({ channelId: c.id, channel: c.name, title: p.title, start: p.start, stop: p.stop }, on);
+      reminders = await api.setReminder(
+        { channelId: c.id, channel: c.name, title: p.title, start: p.start, stop: p.stop },
+        on,
+      );
       notify(on ? t("guide.reminderSet", { title: p.title }) : t("guide.reminderOff"));
     } catch (err) {
       notify(errorMessage(err), true);
@@ -611,7 +636,12 @@
       await api.playEpisode(series.id, e.id);
       seriesFor = null;
       playingId = series.id;
-      notify(t("toast.playing", { name: `${series.name} · ${e.title || t("series.episode", { n: e.number })}`, player: playerName }));
+      notify(
+        t("toast.playing", {
+          name: `${series.name} · ${e.title || t("series.episode", { n: e.number })}`,
+          player: playerName,
+        }),
+      );
       countPlay();
       if (listView === "history") loadChannels(true);
     } catch (err) {
@@ -654,7 +684,12 @@
 
   function toggleFavorite(c: Channel) {
     const next = !c.favorite;
-    toggle(c, () => api.setFavorite(c.id, next), () => (c.favorite = next), listView === "favorites" && !next);
+    toggle(
+      c,
+      () => api.setFavorite(c.id, next),
+      () => (c.favorite = next),
+      listView === "favorites" && !next,
+    );
   }
 
   function toggleHidden(c: Channel) {
@@ -810,11 +845,14 @@
     if (!scroller || !gridWrap || channels.length === 0) return false;
     const i = Math.min(Math.max(index, 0), channels.length - 1);
     const rowTop =
-      gridWrap.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop +
+      gridWrap.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top +
+      scroller.scrollTop +
       Math.floor(i / win.cols) * win.rowH;
     const cardH = win.rowH - (parseFloat(getComputedStyle(gridEl!).rowGap) || 0);
     if (rowTop < scroller.scrollTop) scroller.scrollTop = rowTop;
-    else if (rowTop + cardH > scroller.scrollTop + scroller.clientHeight) scroller.scrollTop = rowTop + cardH - scroller.clientHeight;
+    else if (rowTop + cardH > scroller.scrollTop + scroller.clientHeight)
+      scroller.scrollTop = rowTop + cardH - scroller.clientHeight;
     updateWindow();
     tick().then(() => {
       const el = gridEl?.querySelector<HTMLElement>(`.card[data-index="${i}"]`);
@@ -826,7 +864,9 @@
 
   /** The sidebar entries arrows can walk, in order (only visible ones). The group filter is one of them. */
   const sidebarItems = () =>
-    [...(sidebar?.querySelectorAll<HTMLElement>("button.chip, input[data-group-filter]") ?? [])].filter((b) => b.offsetParent);
+    [...(sidebar?.querySelectorAll<HTMLElement>("button.chip, input[data-group-filter]") ?? [])].filter(
+      (b) => b.offsetParent,
+    );
 
   /** Focuses the first sidebar element matching one of the selectors, tried in order. */
   async function focusSidebar(...selectors: string[]) {
@@ -840,7 +880,11 @@
 
   // The active group may be filtered out: then the first match, then the filter itself.
   const focusGroups = () =>
-    focusSidebar('[data-nav="groups"] button.chip.is-active', '[data-nav="groups"] button.chip', "input[data-group-filter]");
+    focusSidebar(
+      '[data-nav="groups"] button.chip.is-active',
+      '[data-nav="groups"] button.chip',
+      "input[data-group-filter]",
+    );
 
   /** Arrows and Enter inside the group filter; Esc goes through back(). */
   function onGroupFilterKey(e: KeyboardEvent): boolean {
@@ -1001,7 +1045,11 @@
 
 <div class="relative z-10 flex h-full">
   {#if navOpen}
-    <button class="fixed inset-0 z-30 bg-black/70 lg:hidden" aria-label={t("nav.closeMenu")} onclick={() => (navOpen = false)}></button>
+    <button
+      class="fixed inset-0 z-30 bg-black/70 lg:hidden"
+      aria-label={t("nav.closeMenu")}
+      onclick={() => (navOpen = false)}
+    ></button>
   {/if}
 
   <!-- Sidebar: static on lg+, drawer below -->
@@ -1015,25 +1063,38 @@
     <!-- 128 px is exactly half the 256 px pixel-art mascot, so it stays crisp.
          Backend and channel count already show in the header. -->
     <div class="flex flex-col items-center gap-2 px-5 pt-6 pb-5">
-      <div class="fx-glow logo-glow"><img src={logoSrc} alt="" class="relative size-32 [image-rendering:pixelated]" /></div>
+      <div class="fx-glow logo-glow">
+        <img src={logoSrc} alt="" class="relative size-32 [image-rendering:pixelated]" />
+      </div>
       <h1 class="text-2xl leading-none font-bold tracking-tight">Herakleo</h1>
     </div>
 
     <nav class="flex-1 space-y-6 overflow-y-auto px-3 pb-6">
       <section class="space-y-0.5">
         {@render navItem(t("nav.all"), view === "channels" && !listView && !sourceId, () => show({}))}
-        {@render navItem(t("nav.favorites"), view === "channels" && listView === "favorites", () => show({ listView: "favorites" }))}
-        {@render navItem(t("nav.recent"), view === "channels" && listView === "history", () => show({ listView: "history" }))}
+        {@render navItem(t("nav.favorites"), view === "channels" && listView === "favorites", () =>
+          show({ listView: "favorites" }),
+        )}
+        {@render navItem(t("nav.recent"), view === "channels" && listView === "history", () =>
+          show({ listView: "history" }),
+        )}
       </section>
 
       <section>
         <div class="mb-2 flex items-center justify-between pr-1">
           <h2 class="section-title">{t("nav.lists")}</h2>
-          <button class="btn-ghost px-2 py-1 text-xs" onclick={() => (dialog = { editing: null })}>{t("nav.add")}</button>
+          <button class="btn-ghost px-2 py-1 text-xs" onclick={() => (dialog = { editing: null })}
+            >{t("nav.add")}</button
+          >
         </div>
         <div class="space-y-0.5">
           {#each enabledSources as s (s.id)}
-            {@render navItem(s.name, view === "channels" && !listView && sourceId === s.id, () => show({ sourceId: s.id }), s.channelCount)}
+            {@render navItem(
+              s.name,
+              view === "channels" && !listView && sourceId === s.id,
+              () => show({ sourceId: s.id }),
+              s.channelCount,
+            )}
           {:else}
             <p class="px-3 py-1 text-xs text-muted">{t("nav.noActiveLists")}</p>
           {/each}
@@ -1045,8 +1106,12 @@
           <h2 class="section-title mb-2">{t("nav.groups")}</h2>
           <!-- Same look as the channel search in the header -->
           <div class="relative mb-2">
-            <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              ><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg
+            <svg
+              class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg
             >
             <input
               bind:this={groupSearchEl}
@@ -1063,7 +1128,11 @@
             {#if !groupQuery.trim()}{@render navItem(t("nav.all"), !group, () => selectGroup(""))}{/if}
             {#each shownGroups as g (g.name)}
               <div class="group/g relative">
-                <button class="chip pr-9 lg:pr-3 lg:group-hover/g:pr-9" class:is-active={group === g.name} onclick={() => selectGroup(g.name)}>
+                <button
+                  class="chip pr-9 lg:pr-3 lg:group-hover/g:pr-9"
+                  class:is-active={group === g.name}
+                  onclick={() => selectGroup(g.name)}
+                >
                   <span class="flex-1 truncate">{g.name || t("nav.noGroupName")}</span>
                   <span class="text-xs text-muted tabular-nums">{g.count}</span>
                 </button>
@@ -1074,8 +1143,16 @@
                   aria-label={t("nav.hideGroupNamed", { name: g.name || t("toast.unnamed") })}
                   onclick={() => setGroupHidden(g.name, true)}
                 >
-                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    ><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.5 9.5 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.2 6.2C4.2 7.6 2.7 9.6 2 12c1 2.5 5 7 10 7 1.7 0 3.2-.5 4.6-1.2" /></svg
+                  <svg
+                    class="size-3.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    ><path
+                      d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.5 9.5 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.2 6.2C4.2 7.6 2.7 9.6 2 12c1 2.5 5 7 10 7 1.7 0 3.2-.5 4.6-1.2"
+                    /></svg
                   >
                 </button>
               </div>
@@ -1096,7 +1173,14 @@
           navOpen = false;
         }}
       >
-        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           ><circle cx="12" cy="12" r="3" /><path
             d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"
           /></svg
@@ -1109,7 +1193,10 @@
       </button>
       <button class="chip mt-0.5" onclick={() => (supportOpen = true)}>
         <span class="support-heart" aria-hidden="true"
-          ><span class="support-ping"></span><svg class="relative size-4 text-accent" viewBox="0 0 24 24" fill="currentColor"
+          ><span class="support-ping"></span><svg
+            class="relative size-4 text-accent"
+            viewBox="0 0 24 24"
+            fill="currentColor"
             ><path
               d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
             /></svg
@@ -1129,8 +1216,13 @@
         aria-label={t("nav.openMenu")}
         onclick={() => (navOpen = true)}
       >
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          ><path d="M4 7h16M4 12h16M4 17h16" /></svg
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg
         >
       </button>
       <div class="min-w-0 flex-1">
@@ -1138,18 +1230,37 @@
         <p class="text-sm text-muted tabular-nums">
           {view === "settings"
             ? t("header.settingsSubtitle")
-            : t(media === "movie" && hasVod ? "header.movies" : media === "series" && hasVod ? "header.series" : "header.channels", { n: total })}
+            : t(
+                media === "movie" && hasVod
+                  ? "header.movies"
+                  : media === "series" && hasVod
+                    ? "header.series"
+                    : "header.channels",
+                { n: total },
+              )}
         </p>
       </div>
       {#if view === "channels"}
         <!-- Full-width second row on phones, inline from sm up -->
         <div class="flex w-full gap-2 sm:w-auto">
           <div class="relative flex-1 sm:w-64 sm:flex-none md:w-72">
-            <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              ><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg
+            <svg
+              class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg
             >
-            <input bind:this={searchEl} class="field pl-9 pr-9" type="search" placeholder={t("search.placeholder")} bind:value={searchInput} />
-            {#if !searchInput}<kbd class="kbd pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 sm:inline-grid">/</kbd>{/if}
+            <input
+              bind:this={searchEl}
+              class="field pl-9 pr-9"
+              type="search"
+              placeholder={t("search.placeholder")}
+              bind:value={searchInput}
+            />
+            {#if !searchInput}<kbd
+                class="kbd pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 sm:inline-grid">/</kbd
+              >{/if}
           </div>
           <!-- The icon says "this is the order" whatever option is shown. -->
           <div class="relative shrink-0">
@@ -1181,8 +1292,12 @@
       {#if view === "channels" && hasVod && listView !== "history" && listView !== "hidden"}
         <div class="flex w-full gap-1 rounded-xl bg-white/5 p-1 sm:w-auto" role="tablist" aria-label={t("media.label")}>
           {#each mediaTabs as tab (tab.media)}
-            <button class="chip w-auto justify-center px-4 text-sm whitespace-nowrap" role="tab" aria-selected={media === tab.media} class:is-active={media === tab.media} onclick={() => setMedia(tab.media)}
-              >{t(tab.label)}</button
+            <button
+              class="chip w-auto justify-center px-4 text-sm whitespace-nowrap"
+              role="tab"
+              aria-selected={media === tab.media}
+              class:is-active={media === tab.media}
+              onclick={() => setMedia(tab.media)}>{t(tab.label)}</button
             >
           {/each}
         </div>
@@ -1222,7 +1337,9 @@
       {:else if sources.length === 0}
         <div class="grid h-full place-items-center">
           <div class="max-w-sm text-center">
-            <div class="fx-glow logo-glow mx-auto mb-6 w-fit"><img src={logoSrc} alt="" class="relative size-40 [image-rendering:pixelated]" /></div>
+            <div class="fx-glow logo-glow mx-auto mb-6 w-fit">
+              <img src={logoSrc} alt="" class="relative size-40 [image-rendering:pixelated]" />
+            </div>
             <h3 class="mb-2 text-xl font-semibold">{t("empty.noListsTitle")}</h3>
             <p class="mb-6 text-sm text-muted">{t("empty.noListsBody")}</p>
             <button class="btn-accent" onclick={() => (dialog = { editing: null })}>{t("empty.addList")}</button>
@@ -1248,12 +1365,12 @@
               <ChannelCard
                 channel={c}
                 index={win.start + i}
-              color={prefs.logoColors ? logoColors[c.logo] : ""}
-              playing={c.id === playingId}
-              nownext={guide[c.id]}
-              {clock}
-              onplay={open}
-              onfavorite={toggleFavorite}
+                color={prefs.logoColors ? logoColors[c.logo] : ""}
+                playing={c.id === playingId}
+                nownext={guide[c.id]}
+                {clock}
+                onplay={open}
+                onfavorite={toggleFavorite}
                 onhide={toggleHidden}
                 onguide={(ch) => (guideFor = ch)}
               />
@@ -1264,11 +1381,33 @@
       {/if}
       {#if paged && view === "channels" && pageCount > 1}
         <nav class="flex items-center justify-center gap-2 pt-6" aria-label={t("pager.label")}>
-          <button class="btn-ghost px-3 py-1.5" disabled={page === 0} onclick={() => goToPage(0)} aria-label={t("pager.first")}>«</button>
-          <button class="btn-ghost px-3 py-1.5" disabled={page === 0} onclick={() => goToPage(page - 1)} aria-label={t("pager.prev")}>‹</button>
-          <span class="px-2 text-sm text-muted tabular-nums">{t("pager.page", { page: num(page + 1), pages: num(pageCount) })}</span>
-          <button class="btn-ghost px-3 py-1.5" disabled={page >= pageCount - 1} onclick={() => goToPage(page + 1)} aria-label={t("pager.next")}>›</button>
-          <button class="btn-ghost px-3 py-1.5" disabled={page >= pageCount - 1} onclick={() => goToPage(pageCount - 1)} aria-label={t("pager.last")}>»</button>
+          <button
+            class="btn-ghost px-3 py-1.5"
+            disabled={page === 0}
+            onclick={() => goToPage(0)}
+            aria-label={t("pager.first")}>«</button
+          >
+          <button
+            class="btn-ghost px-3 py-1.5"
+            disabled={page === 0}
+            onclick={() => goToPage(page - 1)}
+            aria-label={t("pager.prev")}>‹</button
+          >
+          <span class="px-2 text-sm text-muted tabular-nums"
+            >{t("pager.page", { page: num(page + 1), pages: num(pageCount) })}</span
+          >
+          <button
+            class="btn-ghost px-3 py-1.5"
+            disabled={page >= pageCount - 1}
+            onclick={() => goToPage(page + 1)}
+            aria-label={t("pager.next")}>›</button
+          >
+          <button
+            class="btn-ghost px-3 py-1.5"
+            disabled={page >= pageCount - 1}
+            onclick={() => goToPage(pageCount - 1)}
+            aria-label={t("pager.last")}>»</button
+          >
         </nav>
       {/if}
       <div bind:this={sentinel} class="h-px" class:hidden={view === "settings"}></div>
@@ -1300,18 +1439,24 @@
       {alertFor ? 'bottom-44' : 'bottom-6'}"
     role="alert"
   >
-    <p class="text-xs font-semibold tracking-wider text-red-300 uppercase">{t("playerExit.closed", { player: e.player })}</p>
+    <p class="text-xs font-semibold tracking-wider text-red-300 uppercase">
+      {t("playerExit.closed", { player: e.player })}
+    </p>
     <p class="mt-1 font-medium">{e.title}</p>
     {#if e.log?.length}
       <pre
         bind:this={exitPre}
-        class="mt-2 max-h-48 overflow-auto rounded-lg border border-line bg-black/40 p-3 text-xs leading-relaxed whitespace-pre-wrap select-text">{e.log.join("\n")}</pre>
+        class="mt-2 max-h-48 overflow-auto rounded-lg border border-line bg-black/40 p-3 text-xs leading-relaxed whitespace-pre-wrap select-text">{e.log.join(
+          "\n",
+        )}</pre>
     {:else}
       <p bind:this={exitPre} class="mt-1 text-sm text-red-200">{t("playerExit.noOutput", { code: e.code })}</p>
     {/if}
     <div class="mt-3 flex justify-end gap-2">
       <button class="btn-ghost px-3 py-1.5 text-sm" onclick={() => (exitAlert = null)}>{t("reminder.dismiss")}</button>
-      <button class="btn-accent px-3 py-1.5 text-sm" onclick={() => copyExit(e)}>{exitCopied ? t("diag.copied") : t("playerExit.copy")}</button>
+      <button class="btn-accent px-3 py-1.5 text-sm" onclick={() => copyExit(e)}
+        >{exitCopied ? t("diag.copied") : t("playerExit.copy")}</button
+      >
     </div>
   </div>
 {/if}

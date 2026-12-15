@@ -81,28 +81,48 @@
             {#each d.items as p (p.start)}
               {@const live = onAir(p)}
               {@const on = reminded(p)}
-              <li class="flex gap-3 rounded-xl px-3 py-2.5 {live ? 'bg-accent/10 ring-1 ring-accent/40' : 'bg-white/[0.03]'}">
-                <span class="w-16 shrink-0 pt-0.5 text-sm whitespace-nowrap text-muted tabular-nums">{clockTime(p.start)}</span>
+              <li
+                class="flex gap-3 rounded-xl px-3 py-2.5 {live
+                  ? 'bg-accent/10 ring-1 ring-accent/40'
+                  : 'bg-white/[0.03]'}"
+              >
+                <span class="w-16 shrink-0 pt-0.5 text-sm whitespace-nowrap text-muted tabular-nums"
+                  >{clockTime(p.start)}</span
+                >
                 <div class="min-w-0 flex-1">
                   <p class="font-medium">
-                    {#if live}<span class="mr-1.5 text-xs font-semibold tracking-wider text-accent uppercase">{t("guide.now")}</span>{/if}{p.title}
+                    {#if live}<span class="mr-1.5 text-xs font-semibold tracking-wider text-accent uppercase"
+                        >{t("guide.now")}</span
+                      >{/if}{p.title}
                   </p>
                   {#if p.desc}<p class="mt-0.5 line-clamp-2 text-sm text-muted">{p.desc}</p>{/if}
                   {#if live}
                     <div class="mt-2 h-1 overflow-hidden rounded bg-white/10">
-                      <div class="h-full origin-left bg-accent" style="transform: scaleX({(nowSecs - p.start) / (p.stop - p.start)})"></div>
+                      <div
+                        class="h-full origin-left bg-accent"
+                        style="transform: scaleX({(nowSecs - p.start) / (p.stop - p.start)})"
+                      ></div>
                     </div>
                   {/if}
                 </div>
                 {#if !live}
                   <button
-                    class="grid size-8 shrink-0 place-items-center rounded-full transition-colors {on ? 'text-accent' : 'text-muted hover:bg-white/10 hover:text-text'}"
+                    class="grid size-8 shrink-0 place-items-center rounded-full transition-colors {on
+                      ? 'text-accent'
+                      : 'text-muted hover:bg-white/10 hover:text-text'}"
                     aria-pressed={on}
                     aria-label={t(on ? "guide.reminderOn" : "guide.remind")}
                     title={t(on ? "guide.reminderOn" : "guide.remind")}
                     onclick={() => onremind(p, !on)}
                   >
-                    <svg class="size-4" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    <svg
+                      class="size-4"
+                      viewBox="0 0 24 24"
+                      fill={on ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
                       ><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg
                     >
                   </button>

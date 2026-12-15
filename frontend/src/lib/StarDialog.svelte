@@ -35,9 +35,7 @@
     <CloseButton {onclose} />
     <span class="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-[#facc15]/15" aria-hidden="true">
       <svg class="size-9 text-[#facc15]" viewBox="0 0 24 24" fill="currentColor"
-        ><path
-          d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
-        /></svg
+        ><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" /></svg
       >
     </span>
     <h2 id="star-title" class="mb-2 text-xl font-semibold">{t("star.title")}</h2>
@@ -53,7 +51,9 @@
     >
       <span class="grid size-9 shrink-0 place-items-center rounded-full bg-[#facc15]/15">
         <svg class="size-5 text-[#facc15]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-          ><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" /></svg
+          ><path
+            d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+          /></svg
         >
       </span>
       <span class="text-sm font-medium">{t("star.button")}</span>

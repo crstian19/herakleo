@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { watchSlowScroll } from "./slowscroll";
 
 // A fake clock plus a manual requestAnimationFrame queue, so a scroll burst

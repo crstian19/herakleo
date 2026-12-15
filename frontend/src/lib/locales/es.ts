@@ -19,9 +19,11 @@ const es = {
   "settings.browsePagesHint": "Páginas de 60 canales. Va fluida en cualquier equipo.",
   "settings.browseScroll": "Scroll infinito",
   "settings.browseScrollHint": "Bajas sin pasar páginas; los canales se van cargando.",
-  "settings.browseScrollWarning": "Con listas de muchos canales, la app puede ir más lenta, sobre todo en equipos poco potentes.",
+  "settings.browseScrollWarning":
+    "Con listas de muchos canales, la app puede ir más lenta, sobre todo en equipos poco potentes.",
   "settings.effects": "Efectos visuales",
-  "settings.effectsHint": "Resplandor de fondo, zoom, sombras y luz al pasar el ratón. Desactívalos si la app va lenta en tu equipo.",
+  "settings.effectsHint":
+    "Resplandor de fondo, zoom, sombras y luz al pasar el ratón. Desactívalos si la app va lenta en tu equipo.",
   "pager.label": "Páginas",
   "pager.page": "Página {page} de {pages}",
   "pager.first": "Primera página",
@@ -31,17 +33,20 @@ const es = {
   "shortcuts.pages": "Página anterior / siguiente",
   "nav.support": "Apoyar el proyecto",
   "support.title": "Herakleo es un proyecto abierto",
-  "support.desc": "Es libre y su código está en GitHub. Si te resulta útil, puedes ayudar a que siga adelante con una donación.",
+  "support.desc":
+    "Es libre y su código está en GitHub. Si te resulta útil, puedes ayudar a que siga adelante con una donación.",
   "support.github": "Ver el código en GitHub",
   "support.donate": "Donar",
   "support.later": "Ahora no",
   "support.opened": "Abierto en tu navegador ↗",
   "star.title": "¿Te gusta Herakleo?",
-  "star.desc": "Una estrella en GitHub ayuda a que más gente lo descubra. Se abre la página del proyecto en tu navegador: solo tienes que pulsar Star.",
+  "star.desc":
+    "Una estrella en GitHub ayuda a que más gente lo descubra. Se abre la página del proyecto en tu navegador: solo tienes que pulsar Star.",
   "star.button": "Dar una estrella en GitHub",
   "star.opened": "Abierto en tu navegador ↗ Pulsa Star arriba a la derecha",
   "settings.perf": "Rendimiento",
-  "settings.perfHint": "Mide cómo va el scroll en este equipo y genera un informe para enviárselo a quien desarrolla la app.",
+  "settings.perfHint":
+    "Mide cómo va el scroll en este equipo y genera un informe para enviárselo a quien desarrolla la app.",
   "settings.perfRun": "Medir scroll",
   "diag.measuring": "Haz scroll con la rueda sobre los canales durante unos segundos, como lo harías normalmente…",
   "diag.title": "Informe de rendimiento",
@@ -50,7 +55,8 @@ const es = {
   "diag.copied": "Copiado",
   "nav.shortcuts": "Atajos de teclado",
   "shortcuts.title": "Atajos de teclado",
-  "shortcuts.hint": "Pulsa ? en cualquier momento para ver esta ayuda. Con un mando de TV bastan las flechas, OK y atrás.",
+  "shortcuts.hint":
+    "Pulsa ? en cualquier momento para ver esta ayuda. Con un mando de TV bastan las flechas, OK y atrás.",
   "shortcuts.close": "Cerrar",
   "shortcuts.general": "Generales",
   "shortcuts.channels": "Canales",
@@ -99,7 +105,8 @@ const es = {
   "empty.noResults": "Sin resultados.",
 
   "toast.playing": "Reproduciendo {name} en {player}",
-  "toast.effectsAutoOff": "El scroll iba lento, así que se han desactivado los efectos visuales · los reactivas en Ajustes → Apariencia",
+  "toast.effectsAutoOff":
+    "El scroll iba lento, así que se han desactivado los efectos visuales · los reactivas en Ajustes → Apariencia",
   "toast.thePlayer": "el reproductor",
   "toast.channelHidden": "{name} oculto · lo recuperas en Ajustes → Ocultos",
   "toast.channelShown": "{name} vuelve a estar visible",
@@ -144,7 +151,8 @@ const es = {
   "dialog.keep": "{current} (vacío = sin cambios)",
   "dialog.current": "Actual",
   "dialog.credentialsWarning": "Al cambiar las credenciales cambian las URLs y se pierden los favoritos de esta lista.",
-  "dialog.passwordForServer": "Para cambiar de servidor escribe también la contraseña: la guardada no se envía a un servidor nuevo.",
+  "dialog.passwordForServer":
+    "Para cambiar de servidor escribe también la contraseña: la guardada no se envía a un servidor nuevo.",
   "dialog.cancel": "Cancelar",
   "dialog.save": "Guardar",
   "dialog.add": "Añadir",
@@ -174,7 +182,8 @@ const es = {
   "settings.playback": "Opciones de reproducción",
   "settings.playbackHint": "Se aplican al abrir el siguiente canal.",
   "settings.softwareDecoding": "Decodificación por software",
-  "settings.softwareDecodingHint": "Desactiva la aceleración por hardware. Úsalo si ves bloques, colores raros o la imagen en verde.",
+  "settings.softwareDecodingHint":
+    "Desactiva la aceleración por hardware. Úsalo si ves bloques, colores raros o la imagen en verde.",
   "settings.cache": "Caché de red",
   "settings.cacheHint": "Con más segundos se aguantan mejor los cortes, pero el canal tarda más en empezar.",
   "settings.cacheDefault": "La que decida el reproductor",
@@ -299,7 +308,8 @@ const es = {
   "settings.privacy": "Privacidad",
   "settings.telemetry": "Enviar estadísticas de uso anónimas",
   "settings.telemetryDnt": "Desactivadas por la variable DO_NOT_TRACK de tu sistema.",
-  "settings.telemetryHint": "Es lo único que se guarda: una vez al día, la versión, el sistema, el idioma y un identificador aleatorio de esta instalación. Nunca tus listas, canales ni lo que ves.",
+  "settings.telemetryHint":
+    "Es lo único que se guarda: una vez al día, la versión, el sistema, el idioma y un identificador aleatorio de esta instalación. Nunca tus listas, canales ni lo que ves.",
   "telemetry.what": "Qué se envía",
   "toast.telemetryOn": "Estadísticas anónimas activadas",
   "toast.telemetryOff": "No se enviará ninguna estadística",
@@ -309,7 +319,8 @@ const es = {
   "update.kicker": "Nueva versión",
   "update.title": "Herakleo {version} ya está disponible",
   "update.current": "Tienes la {version}.",
-  "update.installHint": "Se descarga desde GitHub, se comprueba su firma y Herakleo se reinicia con la nueva versión. Tus listas y favoritos no se tocan.",
+  "update.installHint":
+    "Se descarga desde GitHub, se comprueba su firma y Herakleo se reinicia con la nueva versión. Tus listas y favoritos no se tocan.",
   "update.install": "Actualizar y reiniciar",
   "update.installing": "Descargando…",
   "update.later": "Ahora no",
@@ -320,11 +331,15 @@ const es = {
   "update.via.aur": "Herakleo se instaló desde AUR: actualiza con tu ayudante de AUR.",
   "update.via.scoop": "Herakleo se instaló con Scoop: actualiza con",
   "update.via.brew": "Herakleo se instaló con Homebrew: actualiza con",
-  "update.via.flatpak": "Instalaste el paquete Flatpak: descarga el nuevo .flatpak e instálalo con flatpak install --user.",
-  "update.via.deb": "Instalaste el paquete .deb: descarga el nuevo e instálalo con sudo apt install ./herakleo_*_amd64.deb.",
-  "update.via.rpm": "Herakleo se instaló como paquete del sistema: descarga el nuevo paquete e instálalo igual que el anterior.",
+  "update.via.flatpak":
+    "Instalaste el paquete Flatpak: descarga el nuevo .flatpak e instálalo con flatpak install --user.",
+  "update.via.deb":
+    "Instalaste el paquete .deb: descarga el nuevo e instálalo con sudo apt install ./herakleo_*_amd64.deb.",
+  "update.via.rpm":
+    "Herakleo se instaló como paquete del sistema: descarga el nuevo paquete e instálalo igual que el anterior.",
   "settings.updates": "Buscar actualizaciones al abrir",
-  "settings.updatesHint": "Una vez al abrir la app, Herakleo pregunta a GitHub cuál es la última versión. No envía nada tuyo.",
+  "settings.updatesHint":
+    "Una vez al abrir la app, Herakleo pregunta a GitHub cuál es la última versión. No envía nada tuyo.",
   "settings.checkUpdate": "Buscar actualizaciones",
   "settings.checkingUpdate": "Buscando…",
   "toast.upToDate": "Ya tienes la última versión ({version})",

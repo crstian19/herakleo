@@ -154,8 +154,10 @@ export const scrollVariants: Record<string, string> = {
   "sync-decode+old-border": ".card { box-shadow: none !important; border: 1px solid var(--color-line) !important; }",
   "border-as-background":
     ".card { border-color: transparent !important; background: linear-gradient(#ffffff0a, #ffffff0a) padding-box, linear-gradient(#ffffff14, #ffffff14) border-box !important; }",
-  "border-inset-shadow": ".card { border-color: transparent !important; box-shadow: inset 0 0 0 1px #ffffff14 !important; }",
-  "border-outline": ".card { border-color: transparent !important; outline: 1px solid #ffffff14 !important; outline-offset: -1px !important; }",
+  "border-inset-shadow":
+    ".card { border-color: transparent !important; box-shadow: inset 0 0 0 1px #ffffff14 !important; }",
+  "border-outline":
+    ".card { border-color: transparent !important; outline: 1px solid #ffffff14 !important; outline-offset: -1px !important; }",
   "no-clip": ".card { overflow: visible !important; isolation: auto !important; }",
 };
 

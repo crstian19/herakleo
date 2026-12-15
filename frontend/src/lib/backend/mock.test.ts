@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { Backend, ChannelQuery } from "../types";
 
 // The mock keeps its state at module level, so every test gets a fresh copy.
@@ -24,12 +24,38 @@ const query = (over: Partial<ChannelQuery> = {}): ChannelQuery => ({
 // Every method of the Backend interface (lib/types.ts). The compiler checks
 // the mock has them; this list keeps the runtime check in step when one is added.
 const methods: (keyof Backend)[] = [
-  "listSources", "addSource", "updateSource", "refreshSource", "setSourceEnabled", "removeSource",
-  "listGroups", "listChannels", "setFavorite", "setChannelHidden", "setGroupHidden", "listHiddenGroups",
-  "play", "clearHistory", "logoColors", "getSettings", "updateSettings", "exportFavorites",
-  "importFavorites", "pickPlaylistFile", "benchMode", "openLink", "diagnostics", "benchReport",
-  "refreshGuide", "setGuideUrl", "nowNext", "channelGuide", "setReminder", "listReminders",
-  "seriesEpisodes", "playEpisode",
+  "listSources",
+  "addSource",
+  "updateSource",
+  "refreshSource",
+  "setSourceEnabled",
+  "removeSource",
+  "listGroups",
+  "listChannels",
+  "setFavorite",
+  "setChannelHidden",
+  "setGroupHidden",
+  "listHiddenGroups",
+  "play",
+  "clearHistory",
+  "logoColors",
+  "getSettings",
+  "updateSettings",
+  "exportFavorites",
+  "importFavorites",
+  "pickPlaylistFile",
+  "benchMode",
+  "openLink",
+  "diagnostics",
+  "benchReport",
+  "refreshGuide",
+  "setGuideUrl",
+  "nowNext",
+  "channelGuide",
+  "setReminder",
+  "listReminders",
+  "seriesEpisodes",
+  "playEpisode",
 ];
 
 describe("mock backend", () => {
