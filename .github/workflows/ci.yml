@@ -39,7 +39,7 @@ jobs:
       # The linter set from wails/.golangci.yml (govet included). Pinned so a
       # new release cannot turn CI red on its own; Renovate bumps it.
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9.3.0
+        uses: golangci/golangci-lint-action@v10.0.0
         env:
           CGO_CFLAGS: -Wno-deprecated-declarations
         with:
