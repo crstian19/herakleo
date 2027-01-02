@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist": "6.0.2",
     "@wailsio/runtime": "3.2.0",
     "canvas-confetti": "1.9.4",
     "lottie-web": "5.13.0"
