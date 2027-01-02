@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.6.1](https://github.com/crstian19/herakleo/releases/tag/v0.6.1)
+
+[Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.6.0...v0.6.1)
+
+### Bug Fixes
+
+- **deps**: update dependency @fontsource-variable/geist to v5.3.1 (#64) ([3cf9061](https://github.com/crstian19/herakleo/commit/3cf9061ba4b0de016216a1a86f0e109de1323755))
+- **deps**: update module golang.org/x/image to v0.49.0 (#68) ([5829d37](https://github.com/crstian19/herakleo/commit/5829d376c2e224945cdc3ee3bc196d341f1e82d0))
+- **deps**: update module github.com/wailsapp/wails/v3 to v3.2.0 (#85) ([5200f28](https://github.com/crstian19/herakleo/commit/5200f2814a6c1ae193364d2401f73a74b6bfc94c))
+- **deps**: update dependency @wailsio/runtime to v3.2.0 (#84) ([c1f72c8](https://github.com/crstian19/herakleo/commit/c1f72c87b97fbd405a6445777c5b0327c0253aad))
+
 ## [v0.6.0](https://github.com/crstian19/herakleo/releases/tag/v0.6.0)
 
 [Compare to previous version](https://github.com/crstian19/herakleo/compare/v0.5.0...v0.6.0)
